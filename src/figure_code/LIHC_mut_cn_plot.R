@@ -19,11 +19,11 @@ cgc.ref<-openxlsx::read.xlsx("CGC_ref/TCGA_manuscript_significant_genes_v2.xlsx"
 cgc.lihc<-cgc.ref[cgc.ref$LICH==1|cgc.ref$PCA_LIHC==1,]
 
 annotation.table<-fread(
-  "TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_purity_mets.txt")
+  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_review_purity_mets.txt")
 
 annotation.lihc<-annotation.table[annotation.table$cohort%in%c("LIHC"),]
 
-lihc.snv<-fread(paste0("TCGA_phase/somatic_mafs/",
+lihc.snv<-fread(paste0("/czdata/mleventh/TCGA_phase/somatic_mafs/",
                             tolower(chrt),"_freeze_01_30_2026.PM.tsv"))
 
 driver.mut<-lihc.snv[lihc.snv$Hugo_Symbol%in%cgc.lihc$Gene,]
@@ -129,7 +129,7 @@ subtype.match<-matrix(subtype.mat[,match(gsub("-[0-9A-Z]+$","",colnames(x.gain.m
                                   colnames(subtype.mat))],nrow=1)
 
 ov.pur.ploid<-fread(glue(
-  "TCGA_terra_metadata/{chrt}.tsv"))
+  "/czdata/mleventh/TCGA_terra_metadata/abs_review/{chrt}_review.tsv"))
 
 if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
   ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -152,7 +152,7 @@ colnames(wgd.mat)<-pur.merge$sample
 wgd.match<-matrix(wgd.mat[,match(colnames(x.gain.match),
                                          colnames(wgd.mat))],nrow=1)
 
-pdf(glue("TCGA_phase/X_chrom_deseq/LIHC_mutation_heatmap_subtyped.pdf"),
+pdf(glue("/czlab/mleventh/TCGA_phase/X_chrom_deseq/LIHC_mutation_heatmap_subtyped.pdf"),
     width=9,height=7)
 custom_colors <- c("0" = "white", "1" = "red")
 p1<-Heatmap(x.gain.match,

@@ -39,7 +39,7 @@ cohort<-option_list$cohort
 
 for(cohort in c(cohort)){
   
-  chr.arms<-fread("GRCh38/ChrArms.txt")
+  chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
   x.chrom.lim<-chr.arms$right[chr.arms$label%in%c("chrXq")]
   
   if(file.exists(glue(
@@ -81,7 +81,7 @@ for(cohort in c(cohort)){
                                                                            segcompile$inactive_x%in%c("A")]
   
   
-  direc.rna.corr<-glue("TCGA_phase/{cohort}/RNA_correct_phase/DNA_CN/")
+  direc.rna.corr<-glue("/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/DNA_CN/review/recover/")
   file.rna.corr<-dir(direc.rna.corr)
   
   ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))

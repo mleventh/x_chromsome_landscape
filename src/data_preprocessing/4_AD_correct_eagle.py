@@ -447,7 +447,7 @@ def main():
     
         read_counts=read_counts_new.copy()
     
-    #     # chrom_sizes=pd.read_table('GRCh38/ChrArms.txt')
+    #     # chrom_sizes=pd.read_table('/czdata/References/GRCh38/ChrArms.txt')
     
     #     # chrom_sizes['contig']=chrom_sizes['label']
         

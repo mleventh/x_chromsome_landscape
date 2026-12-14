@@ -59,7 +59,7 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
   return(overlap_df)
 }
 
-chr.arms<-fread("GRCh38/ChrArms.txt")
+chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
 
 chrxp<-chr.arms[chr.arms$label%in%c("chrXp")]
 
@@ -102,7 +102,7 @@ for(cohort in c(cohort)){
   seg.assign$Chromosome<-gsub("chr","",seg.assign$Chromosome)
   
   chrt<-cohort
-  ov.pur.ploid<-fread(glue("{cohort}.tsv"))
+  ov.pur.ploid<-fread(glue("abs_review/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -387,7 +387,7 @@ for(cohort in c(cohort)){
   }
   dir.create("X_chrom_deseq/november_freeze/")
   dir.create("X_chrom_deseq/november_freeze/classified_segs/")
-  write.table(complex.dt,paste0("X_chrom_deseq/november_freeze/complex_event_count_withmet_strict_",
+  write.table(complex.dt,paste0("X_chrom_deseq/november_freeze/complex_event_count_review_withmet_strict_",
                                 cohort,"_subclonal.txt"),
               sep='\t',quote=F,row.names=F)
   
@@ -409,5 +409,5 @@ for(i in 1:length(cohort.files)){
   complex.dt<-rbind(complex.dt,tmp.file)
 }
 
-write.table(complex.dt,paste0("X_chrom_deseq/complex_event_count_withmet_strict_subclonal.txt"),
+write.table(complex.dt,paste0("X_chrom_deseq/complex_event_count_review_withmet_strict_subclonal.txt"),
             sep='\t',quote=F,row.names=F)

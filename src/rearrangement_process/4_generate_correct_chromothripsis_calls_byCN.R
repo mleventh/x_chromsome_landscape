@@ -9,12 +9,12 @@ cohort.list<-c("ACC",
 complex.dt<-data.table()
 for(cohort in cohort.list){
   tmpfile<-fread(paste0("X_chrom_deseq",
-                        "complex_event_count_withmet_strict_",
+                        "complex_event_count_review_withmet_strict_",
                         cohort,"_subclonal.txt"))
   
   
   complex.dt<-rbind(complex.dt,tmpfile)
 }
 
-write.table(complex.dt,"X_chrom_deseq/complex_event_count_withmet_strict_subclonal.txt",
+write.table(complex.dt,"X_chrom_deseq/complex_event_count_review_withmet_strict_subclonal.txt",
             sep='\t',quote=F,row.names=F)

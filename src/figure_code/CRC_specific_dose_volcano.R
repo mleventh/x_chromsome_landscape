@@ -10,7 +10,7 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
   rep2_ranges <- GenomicRanges::makeGRangesFromDataFrame(rep2_anchor)
   
   # adjust seq levels
-  chr.sizes<-fread("GRCh38/ChrArms.txt")
+  chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
   chr.sizes$chrom<-gsub("chr|p|q","",chr.sizes$label)
   
   megabase.bins<-data.table()
@@ -28,13 +28,13 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
   
   if(cohort%in%c("UCEC","OV","UCS","CESC")){
     seg.assign<-fread(glue(
-      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
+      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
   }else{
     seg.assign<-fread(glue(
-      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
   }
   
-  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -79,9 +79,9 @@ hypergeom_test<-function(x,m,n,k){
   return(1-phyper(x-1,m,n-m,k))
 }
 
-deseq.res<-fread("TCGA_phase/X_chrom_deseq/nomol/november_freeze//shrink_LFC_results__Xa_CN_covar_aneu_sex_CRC_flat.txt")
+deseq.res<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze//shrink_LFC_results__Xa_CN_covar_absolute_aneu_sex_CRC_flat.txt")
 
-gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
+gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
 
 colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 
@@ -131,9 +131,9 @@ ggplot(data=deseq.res.sub, aes(y=-log10(padj),
         legend.text=element_text(size=6,color="black"))+
   xlab(paste0('log2 fold change per Xa copy'))+
   ylab('negative log10 FDR-adjusted p-value')
-ggsave("TCGA_phase/X_chrom_deseq/nomol/november_freeze//volcano_reformatted_CRC_MSS.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze//volcano_reformatted_CRC_MSS.pdf",
        width=4.6936,height=2.635417)
-ggsave("TCGA_phase/X_chrom_deseq/nomol/november_freeze/volcano_reformatted_CRC_MSS.png",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/volcano_reformatted_CRC_MSS.png",
        width=4.6936,height=2.635417)
 
 ## upload hallmark once
@@ -206,13 +206,13 @@ ggplot(data=deseq.res.sub, aes(x=baseMean,
         legend.text=element_text(size=6,color="black"))+
   ylab(paste0('log2 fold change per Xa copy'))+
   xlab('mean of counts')
-ggsave("TCGA_phase/X_chrom_deseq/nomol/MAplot_CRC_MSS.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/MAplot_CRC_MSS.pdf",
        width=3.104167,height=1.479167)
-ggsave("TCGA_phase/X_chrom_deseq/nomol/MAplot_CRC_MSS.png",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/MAplot_CRC_MSS.png",
        width=3.104167,height=1.479167)
 
 ## show overlap of DNA repair
-pathway.crc<-fread("TCGA_phase/X_chrom_deseq/nomol/CRC_xa_gain_enriched_pathways_sorted_aneu_sex_flat.txt")
+pathway.crc<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/CRC_xa_gain_enriched_pathways_sorted_aneu_sex_flat.txt")
 
 pathways.sig<-pathway.crc[pathway.crc$padj<0.1,]
 
@@ -227,15 +227,15 @@ andy.tsg<-andylist[andylist$`Core Cancer Gene`==1&
 
 ## show CLDN18 expression
 xa.deseq<-readRDS(paste0(
-  "TCGA_phase/X_chrom_deseq/nomol/CRC_Xa_copies_sex_aneu_flat.rds"))
+  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/CRC_Xa_copies_sex_aneu_flat.rds"))
 
 ## show overlap of DNA repair, ovarian
-pathway.crc<-fread("TCGA_phase/X_chrom_deseq/nomol/OV_xi_gain_enriched_pathways_sorted_aneu_sex_flat.txt")
+pathway.crc<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/OV_xi_gain_enriched_pathways_sorted_aneu_sex_flat.txt")
 
 pathways.sig<-pathway.crc[pathway.crc$padj<0.1,]
 
 ## repeat for Ovarian cancer xi loss
-deseq.res<-fread("TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xi_CN_covar_aneu_sex_OV_flat.txt")
+deseq.res<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xi_CN_covar_absolute_aneu_sex_OV_flat.txt")
 
 andylist<-fread("CGC_ref/Oncogene_list_cancerGeneList.tsv")
 
@@ -294,9 +294,9 @@ ggplot(data=deseq.res.sub, aes(y=-log10(padj),
   guides(fill = guide_legend(byrow = TRUE))+
   xlab(paste0('log2 fold change per Xi copy'))+
   ylab('negative log10 FDR-adjusted p-value')
-ggsave("TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_volcano_squeesh.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_volcano_squeesh.pdf",
        width=4.229167,height=1.260417)
-ggsave("TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_volcano_squeesh.png",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_volcano_squeesh.png",
        width=4.229167,height=1.260417)
 
 ggplot(data=deseq.res.sub, aes(x=baseMean,
@@ -327,9 +327,9 @@ ggplot(data=deseq.res.sub, aes(x=baseMean,
   xlab('mean of counts')
 
 ## just plot the counts of the individual tumor suppresors ya dink
-dds<-readRDS("TCGA_phase/X_chrom_deseq/nomol/OV_Xi_copies_sex_aneu_flat.rds")
+dds<-readRDS("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/OV_Xi_copies_sex_aneu_flat.rds")
 
-deseq.res<-fread("TCGA_phase/X_chrom_deseq/nomol/shrink_LFC_results__Xi_CN_covar_aneu_sex_OV_flat.txt")
+deseq.res<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/shrink_LFC_results__Xi_CN_covar_absolute_aneu_sex_OV_flat.txt")
 
 andylist.driv<-fread("CGC_ref/merged_driver_table.tsv")
 andylist<-fread("CGC_ref/Oncogene_list_cancerGeneList.tsv")
@@ -376,9 +376,9 @@ ggplot(total.count.dat[total.count.dat$Xi_copies%in%c("0","1")],
         strip.background = element_blank())+
   xlab('Number of Xi copies')+
   ylab('RNA counts')
-ggsave("TCGA_phase/X_chrom_deseq/plots/X_TSG_ov_all_even_thinner_ratio_now_taller.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/X_TSG_ov_all_even_thinner_ratio_now_taller.pdf",
        width=4.229167,height=2.289)
-ggsave("TCGA_phase/X_chrom_deseq/plots/X_TSG_ov_all_even_thinner_ratio_now_taller.png",
+ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/X_TSG_ov_all_even_thinner_ratio_now_taller.png",
        width=4.229167,height=2.289)
 
 ## then plot mutual exclusivity of losses on Xi, gains of Xa, and mutations in those genes
@@ -389,7 +389,7 @@ arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 for(cohort in cohort.list){
   
-  ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
   ov.pur.ploid.tmp$cohort<-cohort
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid.tmp)){
     ov.pur.ploid.tmp$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid.tmp$abs2_manual_review_ploidy)
@@ -399,19 +399,19 @@ for(cohort in cohort.list){
   ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
   
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("TCGA_phase/",cohort,
-                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("TCGA_phase/",cohort,
-                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -424,7 +424,7 @@ arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
                                                  "21p","22p","PAR1","PAR2"
 ),]
 
-# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
+# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -462,7 +462,7 @@ auto.medians.all<-matrixStats::rowMedians(data.matrix(dat.mat.a[,4:(ncol(dat.mat
                                                         dat.mat.b[,4:(ncol(dat.mat.b)-2)]),na.rm=TRUE)
 
 # ov.pur.ploid<-fread(glue(
-#   "TCGA_terra_metadata/{cohort}.tsv"))
+#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
 participants<-dir("TCGA_terra_metadata/",pattern="participant.tsv")
 participant.tables<-data.table()
 
@@ -506,8 +506,8 @@ auto.hap.stdev<-apply(data.matrix(cbind(dat.mat.a.fem[,4:(ncol(dat.mat.a)-2)],
                       na.rm=TRUE)
 
 ## bring in the allele fractions
-in.mat.a<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xa_allele_frac.txt"))
-in.mat.b<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xi_allele_frac.txt"))
+in.mat.a<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xa_allele_frac.txt"))
+in.mat.b<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xi_allele_frac.txt"))
 
 ## bring in mutations
 patterns <- c("OV", sub.genes,"Hugo_Symbol")
@@ -617,7 +617,7 @@ condition.rows<-data.frame(factor(c(rep("SMC1A",3),rep("KDM5C",3),
                                     rep("DDX3X",3)),levels=c("SMC1A","KDM5C","DDX3X")))
 rownames(heat.mat.order)<-gsub("SMC1A |KDM5C |DDX3X ","",rownames(heat.mat.order))
 
-pdf("TCGA_phase/X_chrom_deseq/plots/OV_Xi_loss_Xa_exclusivity_difforder.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/OV_Xi_loss_Xa_exclusivity_difforder.pdf",
     width=6.9384,height=2.229167)
 p1<-Heatmap(heat.mat.order,
             name="Alteration",
@@ -731,7 +731,7 @@ stat.res<-data.table(pval=c(smc.xi.xa,smc.xi.mimut,smc.xi.ncmut,
                                   "DDX3X Xi del v Xa gain","DDX3X Xi del v missense mutations",
                                   "DDX3X Xi del v noncoding mutations","DDX3X Xi del v frameshift"))
 stat.res$padj<-p.adjust(stat.res$pval,method="fdr")
-write.table(stat.res,"TCGA_phase/X_chrom_deseq/OV_xiloss_overlap_stats.txt",
+write.table(stat.res,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/OV_xiloss_overlap_stats.txt",
                       sep='\t',quote=F,row.names=F)
 
 ### plot all recurrent mutations of ovarian cancer + the Xi deletions
@@ -752,7 +752,7 @@ combine.auto<-dat.mat.a.fem[,
                             4:(ncol(dat.mat.a.fem))]+dat.mat.b[dat.mat.b$sample_id%in%
                                                                  dat.mat.a.fem$sample_id,4:(ncol(dat.mat.b))]
 
-annotation.table<-fread("TCGA_phase/X_chrom_deseq/arm_aneu_scores_xaiy.txt")
+annotation.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/arm_aneu_scores_xaiy.txt")
 auto.aneu<-annotation.table[annotation.table$cohort%in%c("OV"),c("sample_id",ov.aneus),
                             with=FALSE]
 
@@ -844,7 +844,7 @@ wnt.anno<-andylist[andylist$`Hugo Symbol`%in%andy.cohort$HUGO_symbol[
   andy.cohort$OV_Andy|andy.cohort$OV_PanCan]&andylist$`Core Cancer Gene`==1,]
 
 # annotation.table<-fread(
-#   "TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_purity_mets.txt")
+#   "/czlab/mleventh/TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_review_purity_mets.txt")
 
 # wnt.anno<-data.table(cohort_id=rep(cohort.list,length(unique(wnt.cancer$HUGO_symbol))),
 #                      gene=unique(wnt.cancer$HUGO_symbol))
@@ -948,11 +948,11 @@ for(chrt in unique(wnt.anno$cohort_id)){
   
   driver.matrix.order<-driver.matrix[,order(aneu.mat.order["Xip",],aneu.mat.order["Xiq",])]
   
-  # pdf(glue("TCGA_phase/X_chrom_deseq/{chrt}_mutation_wnt_overlap_allwnt.pdf"),
+  # pdf(glue("/czlab/mleventh/TCGA_phase/X_chrom_deseq/{chrt}_mutation_wnt_overlap_allwnt.pdf"),
   #     width=9,height=7)
   row.height<-0.3
   mut.row.height<-0.3
-  pdf(glue("TCGA_phase/X_chrom_deseq/OV_driver_overlaps.pdf"),
+  pdf(glue("/czlab/mleventh/TCGA_phase/X_chrom_deseq/OV_driver_overlaps.pdf"),
       width=6.7168,height=2.687500)
   custom_colors <- c("0" = "white", "1" = "red",
                      "-2" = "blue", "-1"="lightblue")
@@ -1022,7 +1022,7 @@ for(chrt in unique(wnt.anno$cohort_id)){
   dev.off()
   
   
-  pdf(glue("TCGA_phase/X_chrom_deseq/LIHC_anno_heats_recover_supplement.pdf"),
+  pdf(glue("/czlab/mleventh/TCGA_phase/X_chrom_deseq/LIHC_anno_heats_recover_supplement.pdf"),
       width=7.135,height=3.083333)
   
   p2<-Heatmap(driver.matrix.order,
@@ -1142,7 +1142,7 @@ for(chrt in unique(wnt.anno$cohort_id)){
   stat.table$padj<-p.adjust(stat.table$pval,method="fdr")
   print(stat.table)
   
-  write.table(stat.table,paste0("TCGA_phase/snv_associations/",
+  write.table(stat.table,paste0("/czlab/mleventh/TCGA_phase/snv_associations/",
                                 chrt,"_snv_xi_loss_overlap_alldriver.txt"),
               sep='\t',quote=F,row.names=F)
 }

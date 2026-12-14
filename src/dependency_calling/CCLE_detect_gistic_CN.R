@@ -33,10 +33,10 @@ fc.cut<-0
 for(chrt in cohort.list){
   print(chrt)
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xa/",
+                        "/gistic/gistic_outs/Xa/review/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))){
     amp.genes<-fread(paste0("TCGA_phase/",chrt,
-                            "/gistic/gistic_outs/Xa/",
+                            "/gistic/gistic_outs/Xa/review/",
                             chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))
     
     colnames(amp.genes)<-unlist(amp.genes[1,])
@@ -57,10 +57,10 @@ for(chrt in cohort.list){
   }
   
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xa/",
+                        "/gistic/gistic_outs/Xa/review/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))){  
     del.genes<-fread(paste0("TCGA_phase/",chrt,
-                            "/gistic/gistic_outs/Xa/",
+                            "/gistic/gistic_outs/Xa/review/",
                             chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))
     
     colnames(del.genes)<-unlist(del.genes[1,])
@@ -81,10 +81,10 @@ for(chrt in cohort.list){
   }
   
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xi/",
+                        "/gistic/gistic_outs/Xi/review/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))){
     amp.genesi<-fread(paste0("TCGA_phase/",chrt,
-                             "/gistic/gistic_outs/Xi/",
+                             "/gistic/gistic_outs/Xi/review/",
                              chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))
     
     colnames(amp.genesi)<-unlist(amp.genesi[1,])
@@ -105,10 +105,10 @@ for(chrt in cohort.list){
   }
   
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xi/",
+                        "/gistic/gistic_outs/Xi/review/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))){  
     deli.genes<-fread(paste0("TCGA_phase/",chrt,
-                             "/gistic/gistic_outs/Xi/",
+                             "/gistic/gistic_outs/Xi/review/",
                              chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))
     
     colnames(deli.genes)<-unlist(deli.genes[1,])
@@ -132,11 +132,11 @@ for(chrt in cohort.list){
                       tmp.amp.dti,tmp.del.dti)
 }
 
-cn.all.fem<-fread(cmd=paste0("grep X CCLE_phase/AS_CN_analyze/all_allele_frac.txt"))
-colnames(cn.all.fem)<-colnames(fread(paste0("CCLE_phase/AS_CN_analyze/all_allele_frac.txt"),nrows = 0))
+cn.all.fem<-fread(cmd=paste0("grep X /czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/all_allele_frac.txt"))
+colnames(cn.all.fem)<-colnames(fread(paste0("/czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/all_allele_frac.txt"),nrows = 0))
 
-cn.all.male<-fread(cmd=paste0("grep Xa CCLE_phase/AS_CN_analyze/all_male_allele_frac.txt"))
-colnames(cn.all.male)<-colnames(fread(paste0("CCLE_phase/AS_CN_analyze/all_male_allele_frac.txt"),nrows = 0))
+cn.all.male<-fread(cmd=paste0("grep Xa /czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/all_male_allele_frac.txt"))
+colnames(cn.all.male)<-colnames(fread(paste0("/czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/all_male_allele_frac.txt"),nrows = 0))
 
 cutoff.table$cohort<-cutoff.table$oncotree_code
 cutoff.table$cohort[cutoff.table$oncotree_code%in%c("GB")]<-"GBM"

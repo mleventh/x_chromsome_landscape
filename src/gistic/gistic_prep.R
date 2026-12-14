@@ -42,22 +42,22 @@ cohort<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
                "PRAD",
                "STAD","TGCT","THYM","THCA","UCS","UCEC","UVM")
 
-filtered.files<-fread("CGC_ref/TCGA_WGS_sample_decisions.tsv")
+filtered.files<-fread("/czdata/mleventh/CGC_ref/TCGA_WGS_sample_decisions.tsv")
 filtered.files.keep<-filtered.files[filtered.files$`Decision 1`%in%c("keep")]
 ## Xi gistic code
 for(cohort in c(cohort)){
   # segcompile<-fread(glue(
-  #   "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
+  #   "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
   # individ<-fread(paste0("TCGA_terra_metadata/",cohort,"_participant.tsv"))
   # segcompile<-segcompile[!gsub("-01[A-Z]","",
   #                              segcompile$sample_id)%in%individ$submitter_id[individ$gender%in%c("male")]]
   
   if(cohort%in%c("OV_inocras","OV","CESC","UCS","UCEC")){
   segcompile<-fread(glue(
-    "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
+    "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
   }else{
     segcompile<-fread(glue(
-      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
   }
 
   #segcompile$A_new<-segcompile$mu.major+segcompile$mu.minor
@@ -200,25 +200,25 @@ for(cohort in c(cohort)){
   dir.create(paste0("../TCGA_phase/",
                     cohort,"/gistic/gistic_outs/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_ins/"))
+                    cohort,"/gistic/gistic_ins/review/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_outs/"))
+                    cohort,"/gistic/gistic_outs/review/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_ins/"))
+                    cohort,"/gistic/gistic_ins/review/recover/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_outs/"))
+                    cohort,"/gistic/gistic_outs/review/recover/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_ins/november_freeze/"))
+                    cohort,"/gistic/gistic_ins/review/recover/november_freeze/"))
   dir.create(paste0("../TCGA_phase/",
-                    cohort,"/gistic/gistic_outs/november_freeze/"))
+                    cohort,"/gistic/gistic_outs/review/recover/november_freeze/"))
   write.table(xi.segfile,paste0("../TCGA_phase/",
-                                cohort,"/gistic/gistic_ins/november_freeze/Xi_segfile.txt"),
+                                cohort,"/gistic/gistic_ins/review/recover/november_freeze/Xi_segfile.txt"),
               sep='\t',quote=F,row.names=F)
   
   ## male Xa
 
   # segcompile<-fread(glue(
-  #   "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
+  #   "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
   # 
   # chrt<-cohort
   # bad.bins.sub<-bad.bins[bad.bins$cohort%in%c(chrt)]
@@ -315,12 +315,12 @@ for(cohort in c(cohort)){
   #xa.segfile$Chromosome<-paste0("chr",xa.segfile$Chromosome)
   #xa.segfile$Chromosome[xa.segfile$Chromosome%in%c("X")]<-"23"
   
-  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xi/"))
-  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xa/"))
-  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xi/november_freeze/"))
-  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xa/november_freeze/"))
+  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xi/review/recover/"))
+  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xa/review/recover/"))
+  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xi/review/recover/november_freeze/"))
+  dir.create(paste0("../TCGA_phase/",cohort,"/gistic/gistic_outs/Xa/review/recover/november_freeze/"))
   
   write.table(xa.segfile,paste0("../TCGA_phase/",
-                                cohort,"/gistic/gistic_ins/november_freeze/Xa_segfile.txt"),
+                                cohort,"/gistic/gistic_ins/review/recover/november_freeze/Xa_segfile.txt"),
               sep='\t',quote=F,row.names=F)
 }

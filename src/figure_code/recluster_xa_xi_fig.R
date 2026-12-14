@@ -73,11 +73,11 @@ for(cohort in c(cohort)){
   
   if(sex%in%c("female")){
     segcompile<-fread(glue(
-      "TCGA_phase/{cohort}/AS_CN_analyze/all_allele_frac.txt"))
+      "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/all_allele_frac.txt"))
     segcompile$haplotype<-segcompile$haploytpe
   }else if(sex%in%c("male")){
     segcompile<-fread(glue(
-      "TCGA_phase/{cohort}/AS_CN_analyze/all_male_allele_frac.txt"))
+      "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/all_male_allele_frac.txt"))
     segcompile<-segcompile[!segcompile$chr%in%c("Xi"),]
   }
   
@@ -102,7 +102,7 @@ for(cohort in c(cohort)){
   
   ## do allele specific ploidies now with X chrom determination at 
   ## arm level
-  chr.arms<-fread("GRCh38/ChrArms.txt")
+  chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
   
   p.bound<-chr.arms[grep("q",chr.arms$label),c("label","left"),
                     with=FALSE]
@@ -134,8 +134,8 @@ for(cohort in c(cohort)){
                                                                    "sample_id")]
   
   if(sex%in%c("female")){
-    in.mat.a<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xa_allele_frac.txt"))
-    in.mat.b<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xi_allele_frac.txt"))
+    in.mat.a<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xa_allele_frac.txt"))
+    in.mat.b<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xi_allele_frac.txt"))
     
     ## if ovarian, switch Xa and Xi for TCGA-31-1950-01A
     if(cohort%in%c("OV")){
@@ -216,8 +216,8 @@ for(cohort in c(cohort)){
     #                      colorRampPalette(c("blue","white","red"))(52))
     
     # ov.pur.ploid<-fread(glue(
-    #   "TCGA_terra_metadata/{cohort}.tsv"))
-    ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+    #   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
+    ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
     
     if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
       ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -416,8 +416,8 @@ for(cohort in c(cohort)){
     
     #split = data.frame(rep(c("A", "B"), 9), rep(c("C", "D"), each = 9))
     
-    dir.create(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/"))
-    pdf(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/{cohort}_summary_Xa_WGD_split.pdf"),
+    dir.create(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/"))
+    pdf(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/{cohort}_summary_Xa_WGD_split.pdf"),
         width=9,height=5.56)
     p1<-Heatmap(in.mat.plot.a,
                 name="X:autosome copy ratio",
@@ -444,24 +444,24 @@ for(cohort in c(cohort)){
     # if(!cohort%in%c("OV_inocras","CRC")){
     #   load(
     #     glue(
-    #       'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-{cohort}_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+    #       '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-{cohort}_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
     #   tpm.ov.xist<-data@assays@data$tpm_unstrand[data@rowRanges$gene_name=="XIST",]
     #   names(tpm.ov.xist)<-data@colData$sample
     # }else if(cohort%in%c("OV_inocras")){
     #   load(
     #     glue(
-    #       'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-OV_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+    #       '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-OV_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
     #   tpm.ov.xist<-data@assays@data$tpm_unstrand[data@rowRanges$gene_name=="XIST",]
     #   names(tpm.ov.xist)<-data@colData$sample
     # }else if(cohort%in%c("CRC")){
     #   load(
     #     glue(
-    #       'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-COAD_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+    #       '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-COAD_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
     #   tpm.ov.xist.colo<-data@assays@data$tpm_unstrand[data@rowRanges$gene_name=="XIST",]
     #   names(tpm.ov.xist.colo)<-data@colData$sample
     #   load(
     #     glue(
-    #       'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-READ_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+    #       '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-READ_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
     #   tpm.ov.xist.rect<-data@assays@data$tpm_unstrand[data@rowRanges$gene_name=="XIST",]
     #   names(tpm.ov.xist.rect)<-data@colData$sample
     #   
@@ -659,8 +659,8 @@ for(cohort in c(cohort)){
     #                             show_annotation_name = FALSE,
     #                             which="row")
     
-    dir.create(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster"))
-    pdf(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/{cohort}_summary_Xa_Xi_WGD_split.pdf"),
+    dir.create(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster"))
+    pdf(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/{cohort}_summary_Xa_Xi_WGD_split.pdf"),
         width=9,height=5.56)
     p1<-Heatmap(in.mat.plot.a,
                 name="X:autosome copy ratio",
@@ -888,7 +888,7 @@ for(cohort in c(cohort)){
     
     #split = data.frame(rep(c("A", "B"), 9), rep(c("C", "D"), each = 9))
     
-    pdf(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/{cohort}_summary_Xi_WGD_split.pdf"),
+    pdf(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/{cohort}_summary_Xi_WGD_split.pdf"),
         width=9,height=5.56)
     p1<-Heatmap(in.mat.plot.b,
                 name="X:autosome copy ratio",
@@ -910,7 +910,7 @@ for(cohort in c(cohort)){
     dev.off()
     
   }else if(sex%in%c("male")){
-    in.mat.a<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xa_allele_frac_male.txt"))
+    in.mat.a<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xa_allele_frac_male.txt"))
     
     #remove PAR
     in.mat.a<-in.mat.a[in.mat.a$start>=2781479&in.mat.a$end<=155701383&
@@ -961,8 +961,8 @@ for(cohort in c(cohort)){
     #                      colorRampPalette(c("blue","white","red"))(52))
     
     # ov.pur.ploid<-fread(glue(
-    #   "TCGA_terra_metadata/{cohort}.tsv"))
-    ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+    #   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
+    ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
     
     if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
       ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -1153,8 +1153,8 @@ for(cohort in c(cohort)){
     
     #split = data.frame(rep(c("A", "B"), 9), rep(c("C", "D"), each = 9))
     
-    dir.create(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/"))
-    pdf(glue("TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/raster/{cohort}_summary_Xa_WGD_split_male.pdf"),
+    dir.create(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/"))
+    pdf(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/plots/pancan_subtype/review/raster/{cohort}_summary_Xa_WGD_split_male.pdf"),
         width=9,height=5.56)
     p1<-Heatmap(in.mat.plot.a,
                 name="X:autosome copy ratio",

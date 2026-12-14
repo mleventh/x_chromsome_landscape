@@ -11,7 +11,7 @@ hypergeom_test<-function(x,m,n,k){
   return(1-phyper(x-1,m,n-m,k))
 }
 
-gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
+gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
 
 colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 gencode$gene_name<-gsub(
@@ -22,7 +22,7 @@ gencode$gene_name<-gsub(
 
 gencode.exon<-gencode[gencode$chr%in%c("chrX"),]
 
-deseq.dir<-"TCGA_phase/X_chrom_deseq/nomol/november_freeze/"
+deseq.dir<-"/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/"
 deseq.files<-dir(deseq.dir)
 
 deseq.lfc<-deseq.files[grepl("shrink_LFC",deseq.files)&
@@ -52,7 +52,7 @@ for(i in 1:length(xi.lfc)){
 
 m3 = make_comb_mat(intersec.list)
 
-escapees<-fread("X_escapee_dir/X_escape_genes_and_regions.txt")
+escapees<-fread("/czdata/mleventh/X_escapee_dir/X_escape_genes_and_regions.txt")
 escape<-escapees[escapees$`Reported XCI status`%in%c("Escape"),]
 
 gencode.synonyms<-fread("ref/gencode_gene_synonyms.txt")
@@ -60,7 +60,7 @@ gencode.synonyms<-fread("ref/gencode_gene_synonyms.txt")
 gencode.syn.escape<-gencode.synonyms[gencode.synonyms$`Gene Synonym`%in%escape$`Gene name`]
 
 
-more.escapees<-fread("refine_pipline/gene_specific_comparison_summary.csv")
+more.escapees<-fread("/czlab/taiqi/refine_pipline/gene_specific_comparison_summary.csv")
 
 intersec.list[["known escapees"]]<-unique(c(escape$`Gene name`,more.escapees$gene,"PUDP",
                                             "ANOS1"
@@ -73,7 +73,7 @@ mat.order<-m3[prot.comb.size>2]
 
 mat.order.sums<-rowSums(mat.order)
 
-pdf("TCGA_phase/X_chrom_deseq/plots/november_freeze/Xi_linear_genes_upset.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/november_freeze/Xi_linear_genes_upset.pdf",
     width=3.760417,height=3.364583)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size[prot.comb.size>2]),
@@ -100,34 +100,34 @@ cohort.list<-c("ACC",
 escape.cand<-data.table()
 escape.list<-list()
 
-# cand.files<-dir("classify_sensitivity_update/corr1cnbp/",
+# cand.files<-dir("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",
 #                 pattern="_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp")
 
-# cand.files<-dir("cell_fraction_correction/",
+# cand.files<-dir("/czlab/taiqi/cell_fraction_correction/",
 #                 pattern="_0.9_cf_corr_0901.csv")
 
-cand.files<-dir("refine_pipline/",
+cand.files<-dir("/czlab/taiqi/refine_pipline/",
                 pattern="_0.9_cf_corr_filter_all_potential_escape.csv")
 
 
 for(cohort in cohort.list){
   # in.cand<-fread(paste0(
-  #   "TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_cohort/",
+  #   "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_cohort/",
   #   cohort,"_escapees_by_cohort.txt"))
   
-  # if(file.exists(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
   #                       "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))){
-    # in.cand<-fread(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+    # in.cand<-fread(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
     #                       "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))
   
-  # if(file.exists(paste0("cell_fraction_correction/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                       "_0.9_cf_corr_0901.csv"))){
-    # in.cand<-fread(paste0("cell_fraction_correction/",cohort,
+    # in.cand<-fread(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
     #                       "_0.9_cf_corr_0901.csv"))
   
-  if(file.exists(paste0("refine_pipline/",cohort,
+  if(file.exists(paste0("/czlab/taiqi/refine_pipline/",cohort,
                         "_0.9_cf_corr_filter_all_potential_escape.csv"))){
-    in.cand<-fread(paste0("refine_pipline/",cohort,
+    in.cand<-fread(paste0("/czlab/taiqi/refine_pipline/",cohort,
                           "_0.9_cf_corr_filter_all_potential_escape.csv"))
     
     candidates<-in.cand[in.cand$FDR_1xi1xa<0.1&
@@ -148,7 +148,7 @@ for(cohort in cohort.list){
   }
 }
 
-# escapees<-fread("X_escapee_dir/X_escape_genes_and_regions.txt")
+# escapees<-fread("/czdata/mleventh/X_escapee_dir/X_escape_genes_and_regions.txt")
 # escape<-escapees[escapees$`Reported XCI status`%in%c("Escape"),]
 # 
 # escape.list[["known escapees"]]<-escape$`Gene name`
@@ -160,9 +160,9 @@ mat.order<-m3[prot.comb.size>=2]
 
 mat.order.sums<-rowSums(mat.order)
 
-# pdf("TCGA_phase/X_chrom_deseq/plots/XCI_erosion_groups.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/XCI_erosion_groups.pdf",
 #     width=4.041667,height=3.541667)
-pdf("TCGA_phase/X_chrom_deseq/plots/XCI_erosion_groups_revise_sept_update.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/XCI_erosion_groups_revise_sept_update.pdf",
     width=2.489583,height=4.229167)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size[prot.comb.size>=2]
@@ -188,7 +188,7 @@ mat.order<-m3[prot.comb.size>2]
 
 mat.order.sums<-rowSums(mat.order)
 
-pdf("TCGA_phase/X_chrom_deseq/plots/escapee_union_set_revise.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/escapee_union_set_revise.pdf",
     width=5.583333,height=4.197917)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size[prot.comb.size>2]
@@ -205,41 +205,41 @@ UpSet(mat.order,
 dev.off()
 
 ## find genes that were reactivated because of a somatic rearrangement
-complex.samples<-fread("TCGA_phase/X_chrom_deseq/TCGA_breakpoints/november_freeze/TCGA_CN_verified_breakpoints_chromothripsis_classify_stricter_bp_strandinfo.txt")
+complex.samples<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/TCGA_breakpoints/november_freeze/TCGA_CN_verified_breakpoints_chromothripsis_classify_stricter_bp_strandinfo.txt")
 complex.samples<-complex.samples[!duplicated(complex.samples$sample_id)]
 
-complex.all.bps<-fread("TCGA_phase/X_chrom_deseq/TCGA_breakpoints/november_freeze/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt")
+complex.all.bps<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/TCGA_breakpoints/november_freeze/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt")
 
-chr.arms<-fread("GRCh38/ChrArms.txt")
+chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
 x.bound<-chr.arms$right[chr.arms$label%in%c("chrXp")]
 
 anno.seg<-data.table()
 
 footprints<-data.table()
 for(cohort in unique(complex.samples$cohort)){
-  # if(file.exists(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/comprehensive_background/",
+  # if(file.exists(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/comprehensive_background/",
   #                       cohort,"_biallelic_complex_seg_annotated_comprehensive_test.txt"))){
-  #   tmp.seg<-fread(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/comprehensive_background/",
+  #   tmp.seg<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/comprehensive_background/",
   #                         cohort,"_biallelic_complex_seg_annotated_comprehensive_test.txt"))
   # 
-  # if(file.exists(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
   #                       "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))){
-  #   tmp.seg<-fread(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+  #   tmp.seg<-fread(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
   #                         "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))
-  # if(file.exists(paste0("cell_fraction_correction/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                       "_0.9_cf_corr_0901.csv"))){
-  #   tmp.seg<-fread(paste0("cell_fraction_correction/",cohort,
+  #   tmp.seg<-fread(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                         "_0.9_cf_corr_0901.csv"))
   
-  if(file.exists(paste0("refine_pipline/",cohort,
+  if(file.exists(paste0("/czlab/taiqi/refine_pipline/",cohort,
                         "_0.9_cf_corr_filter_all_potential_escape.csv"))){
-    tmp.seg<-fread(paste0("refine_pipline/",cohort,
+    tmp.seg<-fread(paste0("/czlab/taiqi/refine_pipline/",cohort,
                           "_0.9_cf_corr_filter_all_potential_escape.csv"))
     tmp.seg$cohort<-cohort
     anno.seg<-rbind(anno.seg,tmp.seg,fill=TRUE)
     
     # footprint.bps<-fread(paste0(
-    #   "TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
+    #   "/czdata/mleventh/TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
     #   cohort,"_footprints.txt"))
     # footprint.bps$cohort<-cohort
     # footprints<-rbind(footprints,footprint.bps)
@@ -280,16 +280,16 @@ escape.gene.by.sample<-data.table()
 rearrange.genelist<-list()
 total.recip<-data.table()
 for(cohort in cohort.list){
-  # tmp.genes<-fread(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_sample/",
+  # tmp.genes<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_sample/",
   #                  cohort,"_escapees_by_sample.txt"))
-  # if(file.exists(paste0("cell_fraction_correction/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                       "_0.9_cf_corr_0901.csv")))
-  # tmp.genes<-fread(paste0("cell_fraction_correction/",cohort,
+  # tmp.genes<-fread(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                         "_0.9_cf_corr_0901.csv"))
   
-  if(file.exists(paste0("refine_pipline/",cohort,
+  if(file.exists(paste0("/czlab/taiqi/refine_pipline/",cohort,
                         "_0.9_cf_corr_filter_all_potential_escape.csv"))){
-    tmp.genes<-fread(paste0("refine_pipline/",cohort,
+    tmp.genes<-fread(paste0("/czlab/taiqi/refine_pipline/",cohort,
                           "_0.9_cf_corr_filter_all_potential_escape.csv"))
   }
   
@@ -330,9 +330,9 @@ mat.order<-m3[prot.comb.size>=2]
 
 mat.order.sums<-rowSums(mat.order)
 
-# pdf("TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
 #     width=3.260417,height=4.239583)
-pdf("TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
     width=3.572917,height=3.364583)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size[prot.comb.size>=2]
@@ -413,7 +413,7 @@ prot.comb.size<-comb_size(make_comb_mat(complete.list))
 mat.order<-m3
 mat.order.sums<-rowSums(mat.order)
 
-pdf("TCGA_phase/X_chrom_deseq/plots/combine_mode_set_revise_rt_aug_update.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/combine_mode_set_revise_rt_aug_update.pdf",
     width=2.770833,height=2.239583)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size
@@ -496,7 +496,7 @@ variant.cols<-c("No escape"="lightgrey","XCI erosion"="#1f77b4",
 dat.mat<-as.matrix(onco.mat[,2:ncol(onco.mat)])
 rownames(dat.mat)<-onco.mat$gene
 
-pdf("TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_lenient_revise_rt.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_lenient_revise_rt.pdf",
     width=4.062500,height=2.239583)
 Heatmap(dat.mat,
             name="escape mechanism",
@@ -585,7 +585,7 @@ variant.cols<-c("No escape"="lightgrey","XCI erosion"="#1f77b4",
 dat.mat<-as.matrix(onco.mat[,2:ncol(onco.mat)])
 rownames(dat.mat)<-onco.mat$gene
 
-pdf("TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_tissue_spec.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_tissue_spec.pdf",
     width=4.708333,height=2.239583)
 Heatmap(dat.mat,
         name="escape mechanism",
@@ -634,22 +634,22 @@ total.nodup[total.nodup$gene_name%in%path.inocras$V1,]
 total.genes<-data.table()
 for(cohort in cohort.list){
   # in.cand<-fread(paste0(
-  #   "TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_cohort/",
+  #   "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_cohort/",
   #   cohort,"_escapees_by_cohort.txt"))
   
-  # if(file.exists(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
   #                       "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp_uptodate.csv"))){
-  #   in.cand<-fread(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
+  #   in.cand<-fread(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
   #                         "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp_uptodate.csv"))
   
-  # if(file.exists(paste0("cell_fraction_correction/",cohort,
+  # if(file.exists(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                       "_0.9_cf_corr_0901.csv"))){
-  #   in.cand<-fread(paste0("cell_fraction_correction/",cohort,
+  #   in.cand<-fread(paste0("/czlab/taiqi/cell_fraction_correction/",cohort,
   #                         "_0.9_cf_corr_0901.csv"))
     
-  if(file.exists(paste0("refine_pipline/",cohort,
+  if(file.exists(paste0("/czlab/taiqi/refine_pipline/",cohort,
                         "_0.9_cf_corr_filter_all_potential_escape.csv"))){
-    in.cand<-fread(paste0("refine_pipline/",cohort,
+    in.cand<-fread(paste0("/czlab/taiqi/refine_pipline/",cohort,
                           "_0.9_cf_corr_filter_all_potential_escape.csv"))
       
     candidates<-in.cand
@@ -709,10 +709,10 @@ for(chrt in cohort.list){
   
 }
 
-write.table(recurrent.test,"TCGA_phase/X_chrom_deseq/november_freeze/biallelic_recurrence_analysis_purity_new_escapees_express_naive.txt",
+write.table(recurrent.test,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/biallelic_recurrence_analysis_purity_new_escapees_express_naive.txt",
             sep='\t',quote=F,row.names=F)
 
-recurrent.dt<-fread("TCGA_phase/X_chrom_deseq/november_freeze/biallelic_recurrence_analysis_purity_new_escapees_express_naive.txt")
+recurrent.dt<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/biallelic_recurrence_analysis_purity_new_escapees_express_naive.txt")
 
 
 recurrent.dt.sig<-recurrent.dt[recurrent.dt$fdr<0.1&
@@ -749,9 +749,9 @@ gencode.recur<-gencode[gencode$gene_name%in%colnames(dat.mat)&
 
 dat.mat.order<-dat.mat[,match(colnames(dat.mat),gencode.recur$gene_name)]
 
-# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand.pdf",
 #     width=6.9986,height=2.947917)
-pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg.pdf",
     width=2.385417,height=1.822917)
 Heatmap(t(dat.mat.order),
         name="percent of\ntumors with\nbiallelic\nexpression",
@@ -801,13 +801,13 @@ gencode.recur<-gencode[gencode$gene_name%in%colnames(dat.mat)&
 
 dat.mat.order<-dat.mat[,match(gencode.recur$gene_name,colnames(dat.mat))]
 
-# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
 #     width=6.6183,height=2.0693)
-# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
 #     width=6.6183,height=2.0693)
-pdf("TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive.pdf",
     width=7.145833,height=2.625000)
-# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
 #     width=4.593750,height=2.947917)
 p1<-Heatmap(dat.mat.order,
         name="percent of\ntumors with\nbiallelic\nexpression",
@@ -845,10 +845,10 @@ total.genes.sig<-total.genes[total.genes$FDR_1xi1xa<0.1&
                                total.genes$cohort%in%merge.deg.sig$cohort,]
 
 ## annotate with rearrangement info
-complex.samples<-fread("TCGA_phase/X_chrom_deseq/TCGA_breakpoints/TCGA_CN_verified_breakpoints_chromothripsis_classify_stricter_bp_strandinfo.txt")
+complex.samples<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/TCGA_breakpoints/TCGA_CN_verified_breakpoints_chromothripsis_classify_stricter_bp_strandinfo.txt")
 complex.samples<-complex.samples[!duplicated(complex.samples$sample_id)]
 
-complex.all.bps<-fread("TCGA_phase/X_chrom_deseq/TCGA_breakpoints/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt")
+complex.all.bps<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/TCGA_breakpoints/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt")
 xi.auto<-complex.all.bps[(complex.all.bps$Chromosome%in%c("X")&
                             complex.all.bps$breakpoint_phase%in%c("Xi")&
                            complex.all.bps$chr_rearrange%in%seq(1,22))|
@@ -953,7 +953,7 @@ top_anno = HeatmapAnnotation(
                             fontsize=6)
 )
 
-pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_annotated.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_annotated.pdf",
     width=2.583333,height=2.125000)
 h1<-Heatmap(t(dat.mat.order),
         name="percent of\ntumors with\nbiallelic\nexpression",
@@ -1009,7 +1009,7 @@ variant.cols<-c("No escape"="white","XCI erosion"="lightgrey",
 dat.mat<-as.matrix(onco.mat[,2:ncol(onco.mat)])
 rownames(dat.mat)<-onco.mat$gene
 
-pdf("TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_lenient_revise.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/Oncogene_escape_lenient_revise.pdf",
     width=4.062500,height=2.239583)
 Heatmap(dat.mat,
         name="escape mechanism",

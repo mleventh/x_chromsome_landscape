@@ -43,7 +43,7 @@ option_list <- parse_args(OptionParser(
 pat.id<-gsub("\\.tsv","",option_list$callstat)
 print(pat.id)
 original.cs<-fread(
-  paste0("TCGA_phase/",option_list$indir,
+  paste0("/czdata/mleventh/TCGA_phase/",option_list$indir,
          "/callstats/",option_list$callstat))
 
 ## this file is a downloaded version of gs://gcp-public-data--broad-references/hg38/v0/1000G_phase1.snps.high_confidence.hg38.vcf.gz*

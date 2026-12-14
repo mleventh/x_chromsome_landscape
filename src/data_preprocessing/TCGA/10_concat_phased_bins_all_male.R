@@ -45,7 +45,7 @@ for(cohort in c(cohort)){
   
   individ<-fread(paste0("TCGA_terra_metadata/",cohort,"_participant.tsv"))
   female.samples<-individ$submitter_id[individ$gender%in%c("male")]
-  direc.phase<-paste0("TCGA_phase/",cohort,
+  direc.phase<-paste0("/czlab/mleventh/TCGA_phase/",cohort,
                       "/AD_corrected_read_counts/refilter/")
   file.phase<-dir(direc.phase)
   

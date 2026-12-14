@@ -4,23 +4,23 @@ library(karyoploteR)
 library(glue)
 
 ## plot a key example
-phase<-fread(glue("TCGA_phase/OV/RNA_correct_phase/DNA_CN/TCGA-13-2060-01A_RNA_phase.txt"))
+phase<-fread(glue("/czlab/mleventh/TCGA_phase/OV/RNA_correct_phase/DNA_CN/review/TCGA-13-2060-01A_RNA_phase.txt"))
 phase$chr<-paste0("chr",phase$chr)
 
 phase$A_corr[phase$A_corr<0]<-0
 phase$B_corr[phase$B_corr<0]<-0
 #phase<-phase[phase$A_corr>=0&phase$B_corr>=0]
 
-rna.vals<-fread(glue("TCGA_phase/OV/RNA_correct_phase/RNA_AF/TCGA-13-2060-01A_RNA_rephase.txt"))
+rna.vals<-fread(glue("/czlab/mleventh/TCGA_phase/OV/RNA_correct_phase/RNA_AF/review/TCGA-13-2060-01A_RNA_rephase.txt"))
 rna.vals$chr<-rna.vals$contig
 #rna.vals$start<
 
 rna.ranges<-GenomicRanges::makeGRangesFromDataFrame(rna.vals,
                                                     keep.extra.columns = TRUE)
 
-# pdf(paste0("TCGA_phase/X_chrom_deseq/plots/TCGA-13-2060-01A_example_stretch.pdf"),
+# pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/TCGA-13-2060-01A_example_stretch.pdf"),
 #     width=2.7071,height=3.9939)
-pdf(paste0("TCGA_phase/X_chrom_deseq/plots/TCGA-13-2060-01A_example_normal.pdf"),
+pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/TCGA-13-2060-01A_example_normal.pdf"),
     width=4.00974,height=2)
 pp <- getDefaultPlotParams(plot.type=4)
 pp$rightmargin <- 0.13

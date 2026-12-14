@@ -246,7 +246,7 @@ for(cohort in cohort){
   file.prna<-dir(direc.rna,pattern="chrX")
   
   direc.phase<-paste0("",cohort,"/AD_corrected_read_counts/refilter/")
-  #direc.phase<-"TCGA_phase/OV_inocras/AD_corrected_read_counts/"
+  #direc.phase<-"/czlab/mleventh/TCGA_phase/OV_inocras/AD_corrected_read_counts/"
   file.phase<-dir(direc.phase)
   
   #filenames<-gsub("_RNA_VAF_at_DNA_locus_chrX.txt","",file.prna)

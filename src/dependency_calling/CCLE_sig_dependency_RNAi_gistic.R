@@ -36,7 +36,7 @@ geom_split_violin <- function(mapping = NULL, data = NULL, stat = "ydensity", po
         params = list(trim = trim, scale = scale, draw_quantiles = draw_quantiles, na.rm = na.rm, ...))
 }
 
-sig.res<-fread("CCLE_phase/AS_CN_analyze/CCLE_TCGA_gistic_changes.txt")
+sig.res<-fread("/czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/CCLE_TCGA_gistic_changes.txt")
 
 sig.res$locus<-paste0(sig.res$chr,":",sig.res$start,"-",sig.res$end)
 

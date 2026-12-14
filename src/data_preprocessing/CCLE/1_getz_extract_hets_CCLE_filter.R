@@ -43,11 +43,11 @@ option_list <- parse_args(OptionParser(
 pat.id<-gsub("\\.tsv","",option_list$callstat)
 print(pat.id)
 original.cs<-fread(
-  paste0("",option_list$indir,
+  paste0("/czdata/mleventh/",option_list$indir,
          "/callstats/",option_list$callstat),
   skip="#CHROM")
 
-in.meta<-fread("CCLE_terra_metadata/CCLE_coverage_metadata.tsv")
+in.meta<-fread("/czdata/mleventh/CCLE_terra_metadata/CCLE_coverage_metadata.tsv")
 samp.id<-colnames(original.cs)[[ncol(original.cs)]]
 
 ## this file is a downloaded version of gs://gcp-public-data--broad-references/hg38/v0/1000G_phase1.snps.high_confidence.hg38.vcf.gz*

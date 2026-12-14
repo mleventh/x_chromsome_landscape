@@ -81,7 +81,7 @@ for(cohort in cohort.list){
   segdat<-fread(glue(
     "{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))
 
-  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
 
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -112,7 +112,7 @@ for(cohort in cohort.list){
     in.mat.a[na.bins,4:ncol(in.mat.a)]<-NA
   }
   
-  direc.cny<-paste0("TCGA_phase/",cohort,"/segfiles/CNY")
+  direc.cny<-paste0("/czdata/mleventh/TCGA_phase/",cohort,"/segfiles/CNY")
   file.cny<-dir(direc.cny)
   
   for(samp in unique(segdat.male$sample_id)){

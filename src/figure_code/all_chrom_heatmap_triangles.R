@@ -100,7 +100,7 @@ arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 for(cohort in cohort.list){
   
-  ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
   ov.pur.ploid.tmp$cohort<-cohort
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid.tmp)){
     ov.pur.ploid.tmp$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid.tmp$abs2_manual_review_ploidy)
@@ -110,19 +110,19 @@ for(cohort in cohort.list){
   ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
   
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("TCGA_phase/",cohort,
-                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("TCGA_phase/",cohort,
-                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -135,7 +135,7 @@ arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
                                                  "21p","22p","PAR1","PAR2"
 ),]
 
-# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
+# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -173,7 +173,7 @@ auto.medians.all<-matrixStats::rowMedians(data.matrix(dat.mat.a[,4:(ncol(dat.mat
                                                         dat.mat.b[,4:(ncol(dat.mat.b)-2)]),na.rm=TRUE)
 
 # ov.pur.ploid<-fread(glue(
-#   "TCGA_terra_metadata/{cohort}.tsv"))
+#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
 participants<-dir("TCGA_terra_metadata/",pattern="participant.tsv")
 participant.tables<-data.table()
 
@@ -221,7 +221,7 @@ cutoff.table<-data.table(sample_id=dat.mat.a.fem$sample_id,
                          min_val=auto.medians-auto.hap.stdev,
                          max_val=auto.medians+auto.hap.stdev)
 
-write.table(cutoff.table,"TCGA_phase/X_chrom_deseq/cutoff_tables_for_taiqi/female_CN_cutoffs.txt",
+write.table(cutoff.table,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/cutoff_tables_for_taiqi/female_CN_cutoffs.txt",
             sep='\t',quote=F,row.names=F)
 
 ## count number of aneuploidies per cohort and aggregate
@@ -337,9 +337,9 @@ tgt.width<-8.3492
 tgt.height<-5.2976
 conv.factor<-1/25.4
 maxrow<-31 ## 29 female cohorts
-pdf("TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_barplot_nogrid_y_fix_resort_triangle.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_barplot_nogrid_y_fix_resort_triangle.pdf",
     width=tgt.width/2,height=5.2976)
-# pdf("TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
 #     width=4,height=conv.dims$slope*maxrow + conv.dims$intercept)
 
 p1<-Heatmap(data.matrix(combo.mat.resort),
@@ -443,17 +443,17 @@ dev.off()
 arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
                                                  "21p","22p","PAR1",
                                                  "PAR2"),]
-y.arms<-fread("TCGA_phase/X_chrom_deseq/median_CNY_by_sample_chr_arm_norm.txt")
+y.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_CNY_by_sample_chr_arm_norm.txt")
 y.arms$chr_arm<-gsub("chr","",y.arms$chr_arm)
 
 y.arms<-merge(y.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
               by.x="sample_id",by.y="tumor_submitter_id")
 
-# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm.txt")
+# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
-# par.brca<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_male_BRCA.txt")
+# par.brca<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_male_BRCA.txt")
 # par.brca<-merge(par.brca,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -701,9 +701,9 @@ tgt.width<-8.3492
 tgt.height<-5.2976
 conv.factor<-1/25.4
 maxrow<-31 ## 29 female cohorts
-pdf("TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_male_barplot_nogrid_y_fix_resort_triangle.pdf",
+pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_male_barplot_nogrid_y_fix_resort_triangle.pdf",
     width=tgt.width/2,height=5.2976-0.2256)
-# pdf("TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
+# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
 #     width=4,height=conv.dims$slope*maxrow + conv.dims$intercept)
 
 p1<-Heatmap(data.matrix(combo.mat.resort),
@@ -825,8 +825,8 @@ ggplot(data=shared.dat, aes(y=Y,
   scale_y_continuous(breaks=seq(0,0.8,by=0.1))
   #geom_smooth(method = "lm",color="black") +
   #ggpubr::stat_cor(aes(label = after_stat(rr.label))) 
-ggsave(paste0("TCGA_phase/X_chrom_deseq/LOXi_LOY_rate.pdf"),width=2.6936,height=2.6936)
-ggsave(paste0("TCGA_phase/X_chrom_deseq/LOXi_LOY_rate.png"),width=2.6936,height=2.6936)
+ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/LOXi_LOY_rate.pdf"),width=2.6936,height=2.6936)
+ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/LOXi_LOY_rate.png"),width=2.6936,height=2.6936)
 
 ggplot(data=shared.dat, aes(y=Yq,
                             x=Xiq
@@ -843,8 +843,8 @@ ggplot(data=shared.dat, aes(y=Yq,
   ylab('Percent with Yq loss')+
   geom_smooth(method = "lm",color="black") +
   ggpubrstat_cor(aes(label = after_stat(rr.label))) 
-ggsave(paste0("TCGA_phase/X_chrom_deseq/Xq_Yq_loss_rate.pdf"),width=10,height=7)
-ggsave(paste0("TCGA_phase/X_chrom_deseq/Xq_Yq_loss_rate.png"),width=10,height=7)
+ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/Xq_Yq_loss_rate.pdf"),width=10,height=7)
+ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/Xq_Yq_loss_rate.png"),width=10,height=7)
 
 
 ## limit to cohorts with at least 20 patients

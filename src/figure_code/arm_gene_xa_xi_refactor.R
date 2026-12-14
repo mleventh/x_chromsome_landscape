@@ -120,25 +120,25 @@ cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
 arm.xa<-data.table()
 arm.xi<-data.table()
 for(i in 1:length(cohort.list)){
-  if(file.exists(paste0("TCGA_phase/",
+  if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",
                         cohort.list[i],
-                        "/gistic/gistic_outs/Xa/",cohort.list[i],
+                        "/gistic/gistic_outs/Xa/review/",cohort.list[i],
                         ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))){
-    arm.gains.xa<-fread(paste0("TCGA_phase/",
+    arm.gains.xa<-fread(paste0("/czdata/mleventh/TCGA_phase/",
                                cohort.list[i],
-                               "/gistic/gistic_outs/Xa/",cohort.list[i],
+                               "/gistic/gistic_outs/Xa/review/",cohort.list[i],
                                ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))
     arm.gains.xa$cohort<-cohort.list[i]
     arm.xa<-rbind(arm.xa,arm.gains.xa)
   }
   
-  if(file.exists(paste0("TCGA_phase/",
+  if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",
                         cohort.list[i],
-                        "/gistic/gistic_outs/Xi/",cohort.list[i],
+                        "/gistic/gistic_outs/Xi/review/",cohort.list[i],
                         ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))){
-    arm.gains.xi<-fread(paste0("TCGA_phase/",
+    arm.gains.xi<-fread(paste0("/czdata/mleventh/TCGA_phase/",
                                cohort.list[i],
-                               "/gistic/gistic_outs/Xi/",cohort.list[i],
+                               "/gistic/gistic_outs/Xi/review/",cohort.list[i],
                                ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))
     arm.gains.xi$cohort<-cohort.list[i]
     arm.xi<-rbind(arm.xi,arm.gains.xi)
@@ -155,7 +155,7 @@ arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 for(cohort in cohort.list){
   
-  ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
   ov.pur.ploid.tmp$cohort<-cohort
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid.tmp)){
     ov.pur.ploid.tmp$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid.tmp$abs2_manual_review_ploidy)
@@ -165,19 +165,19 @@ for(cohort in cohort.list){
   ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
   
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("TCGA_phase/",cohort,
-                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                             "/AS_CN_analyze/review/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("TCGA_phase/",cohort,
-                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                           "/AS_CN_analyze/review/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -190,7 +190,7 @@ arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
                                                  "21p","22p","PAR1","PAR2"
 ),]
 
-# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
+# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -223,7 +223,7 @@ dat.mat.a<-dat.mat.a[dat.mat.a$sample_id%in%dat.mat.X$sample_id,]
 dat.mat.b<-dat.mat.b[dat.mat.b$sample_id%in%dat.mat.X$sample_id,]
 
 # ov.pur.ploid<-fread(glue(
-#   "TCGA_terra_metadata/{cohort}.tsv"))
+#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
 participants<-dir("TCGA_terra_metadata/",pattern="participant.tsv")
 participant.tables<-data.table()
 
@@ -467,9 +467,9 @@ ggplot(plot.dt[plot.dt$cohort%in%
   scale_y_continuous(expand = expansion(mult = c(0, 0.2)))+
   ylab('Proportion of tumors with gain')+
   xlab('Cohort')
-ggsave("TCGA_phase/prop_xa_gain_all_auto_gain_regression_gain_only.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xa_gain_all_auto_gain_regression_gain_only.pdf",
        width=4.541667,height=2.208333)
-ggsave("TCGA_phase/prop_xa_gain_all_auto_gain_regression_gain_only.png",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xa_gain_all_auto_gain_regression_gain_only.png",
        width=4.541667,height=2.208333)
 
 ## less than expectation
@@ -511,9 +511,9 @@ ggplot(plot.dt[plot.dt$cohort%in%
   scale_y_continuous(expand = expansion(mult = c(0, 0.2)))+
   ylab('Proportion of tumors with gain')+
   xlab('Cohort')
-ggsave("TCGA_phase/prop_xa_gain_all_auto_gain_regression_loss_only.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xa_gain_all_auto_gain_regression_loss_only.pdf",
        width=4.541667,height=2.208333)
-ggsave("TCGA_phase/prop_xa_gain_all_auto_gain_regression_loss_only.png",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xa_gain_all_auto_gain_regression_loss_only.png",
        width=4.541667,height=2.208333)
 
 ## do Xi loss now
@@ -708,7 +708,7 @@ ggplot(plot.dt[plot.dt$cohort%in%
   scale_y_continuous(expand = expansion(mult = c(0, 0.2)))+
   ylab('Proportion of tumors with loss')+
   xlab('Cohort')
-ggsave("TCGA_phase/prop_xi_loss_all_auto_gain_regression_loss_only.pdf",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xi_loss_all_auto_gain_regression_loss_only.pdf",
        width=10.37500,height=3.84375)
-ggsave("TCGA_phase/prop_xi_loss_all_auto_gain_regression_loss_only.png",
+ggsave("/czlab/mleventh/TCGA_phase/prop_xi_loss_all_auto_gain_regression_loss_only.png",
        width=10.37500,height=3.84375)

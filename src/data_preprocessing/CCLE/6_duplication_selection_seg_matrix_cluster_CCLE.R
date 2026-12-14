@@ -58,7 +58,7 @@ for(cohort in c(cohort)){
   direc<-glue("{cohort}/AD_corrected_read_counts/")
   files<-dir(direc,pattern="*.txt")
 
-  # seg.direc<-glue("TCGA_phase/{cohort.seg}/segfiles/")
+  # seg.direc<-glue("/czdata/mleventh/TCGA_phase/{cohort.seg}/segfiles/")
   # segfiles<-dir(seg.direc,pattern="*.tsv")
   # filenames<-gsub(".tsv","",segfiles)
   segfiles<-unique(segfile$ModelID)

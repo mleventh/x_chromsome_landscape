@@ -40,7 +40,7 @@ autosome.order<-c("1p","1q","2p","2q","3p","3q","4p","4q","5p","5q",
                   "20p","20q","21q","22q","PAR1","PAR2")
 
 ## plot heatmap
-merge.table<-fread("TCGA_phase/X_chrom_deseq/arm_aneu_scores_xaiy.txt")
+merge.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/arm_aneu_scores_xaiy.txt")
 
 # ## use median CNs by cohort to cluster cohorts
 median.cns<-merge.table[,lapply(.SD,mean,na.rm=TRUE),by=c("cohort"),

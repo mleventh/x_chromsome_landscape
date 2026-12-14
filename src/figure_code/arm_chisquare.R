@@ -128,25 +128,25 @@ cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
 arm.xa<-data.table()
 arm.xi<-data.table()
 for(i in 1:length(cohort.list)){
-  if(file.exists(paste0("TCGA_phase/",
+  if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",
                         cohort.list[i],
-                        "/gistic/gistic_outs/Xa/",cohort.list[i],
+                        "/gistic/gistic_outs/Xa/review/",cohort.list[i],
                         ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))){
-    arm.gains.xa<-fread(paste0("TCGA_phase/",
+    arm.gains.xa<-fread(paste0("/czdata/mleventh/TCGA_phase/",
                                cohort.list[i],
-                               "/gistic/gistic_outs/Xa/",cohort.list[i],
+                               "/gistic/gistic_outs/Xa/review/",cohort.list[i],
                                ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))
     arm.gains.xa$cohort<-cohort.list[i]
     arm.xa<-rbind(arm.xa,arm.gains.xa)
   }
   
-  if(file.exists(paste0("TCGA_phase/",
+  if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",
                         cohort.list[i],
-                        "/gistic/gistic_outs/Xi/",cohort.list[i],
+                        "/gistic/gistic_outs/Xi/review/",cohort.list[i],
                         ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))){
-    arm.gains.xi<-fread(paste0("TCGA_phase/",
+    arm.gains.xi<-fread(paste0("/czdata/mleventh/TCGA_phase/",
                                cohort.list[i],
-                               "/gistic/gistic_outs/Xi/",cohort.list[i],
+                               "/gistic/gistic_outs/Xi/review/",cohort.list[i],
                                ".broad.ta_05.td_1.brlen_0.5.conf_75.broad_significance_results.txt"))
     arm.gains.xi$cohort<-cohort.list[i]
     arm.xi<-rbind(arm.xi,arm.gains.xi)
@@ -159,7 +159,7 @@ gene.counts<-arm.xa[!duplicated(arm.xa[,c("Arm","# Genes")])&
 gene.mat<-tidyr::pivot_wider(gene.counts[,c("cohort","Arm","# Genes")],names_from=c("Arm"),
                              values_from=c("# Genes"))
 ## test gene density
-# gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
+# gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
 # 
 # colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 # gencode$gene_name<-gsub(
@@ -171,7 +171,7 @@ gene.mat<-tidyr::pivot_wider(gene.counts[,c("cohort","Arm","# Genes")],names_fro
 # gencode.exon<-gencode[gencode$V3%in%c("gene"),]
 # gencode.exon$gene_length<-abs(gencode.exon$end-gencode.exon$start)
 # 
-# chr.sizes<-fread("GRCh38/ChrArms.txt")
+# chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
 # chr.sub<-chr.sizes[grep("q",chr.sizes$label),]
 # chr.sub$chr<-gsub("q","",chr.sub$label)
 # 
@@ -204,7 +204,7 @@ arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 for(cohort in cohort.list){
   
-  ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
   ov.pur.ploid.tmp$cohort<-cohort
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid.tmp)){
     ov.pur.ploid.tmp$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid.tmp$abs2_manual_review_ploidy)
@@ -214,19 +214,19 @@ for(cohort in cohort.list){
   ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
   
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("TCGA_phase/",cohort,
-                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("TCGA_phase/",cohort,
-                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("TCGA_phase/",cohort,
-                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
+                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -241,25 +241,25 @@ arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
 
 y.arms<-data.table()
 for(cohort in cohort.list){
-  if(file.exists(paste0("TCGA_phase/X_chrom_deseq/",
+  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/",
                         cohort,"/median_CNY_by_sample_chr_arm_norm.txt"))){
-    y.tmp<-fread(paste0("TCGA_phase/X_chrom_deseq/",
+    y.tmp<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/",
                              cohort,"/median_CNY_by_sample_chr_arm_norm.txt"))
     y.tmp$chr_arm<-gsub("chr","",y.tmp$chr_arm)
     y.tmp$cohort<-cohort
     y.arms<-rbind(y.arms,y.tmp)
   }
 }
-#y.arms<-fread("TCGA_phase/X_chrom_deseq/median_CNY_by_sample_chr_arm_norm.txt")
+#y.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_CNY_by_sample_chr_arm_norm.txt")
 
 # y.arms<-merge(y.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #               by.x="sample_id",by.y="tumor_submitter_id")
 
-par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm.txt")
+par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm.txt")
 par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
                 by.x="sample_id",by.y="tumor_submitter_id")
 
-par.brca<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_male_BRCA.txt")
+par.brca<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_male_BRCA.txt")
 par.brca<-merge(par.brca,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
                 by.x="sample_id",by.y="tumor_submitter_id")
 
@@ -269,7 +269,7 @@ par.arms<-rbind(par.arms[!par.arms$cohort%in%c("BRCA"),],
 arm.dist.nocent<-rbind(arm.dist.nocent,y.arms,par.arms
 )
 
-# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
+# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -308,7 +308,7 @@ dat.mat.b<-dat.mat.b[dat.mat.b$sample_id%in%dat.mat.X$sample_id,]
 dat.mat.y<-dat.mat.y[dat.mat.y$sample_id%in%dat.mat.X$sample_id,]
 
 # ov.pur.ploid<-fread(glue(
-#   "TCGA_terra_metadata/{cohort}.tsv"))
+#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
 participants<-dir("TCGA_terra_metadata/",pattern="participant.tsv")
 participant.tables<-data.table()
 
@@ -449,7 +449,7 @@ combine.bool.dt[is.na(combine.bool.dt)]<-FALSE
 # 
 # chisq.stat.table[,"padj":=p.adjust(p_val),by=c("chrt","x_chrom")]
 # 
-# write.table(chisq.stat.table,"TCGA_phase/X_chrom_deseq/aneuploidy_test_2_by_2.txt",
+# write.table(chisq.stat.table,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/aneuploidy_test_2_by_2.txt",
 #             sep='\t',quote=F,row.names=F)
 
 chisq.stat.table<-data.table()
@@ -518,7 +518,7 @@ for(chrt in unique(combine.bool.dt$cohort)){
 chisq.stat.table[,"padj":=p.adjust(p_val),by=c("chrt","x_chrom")]
 chisq.stat.table$intersect_perc<-chisq.stat.table$intersect_size/chisq.stat.table$auto_true
 
-write.table(chisq.stat.table,"TCGA_phase/X_chrom_deseq/aneuploidy_test_hypergeom_all_Y_Xi.txt",
+write.table(chisq.stat.table,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/aneuploidy_test_hypergeom_all_Y_Xi.txt",
             sep='\t',quote=F,row.names=F)
 
 for(sub.coh in unique(chisq.stat.table$chrt[which(chisq.stat.table$padj<0.1&grepl("X",
@@ -550,7 +550,7 @@ for(sub.coh in unique(chisq.stat.table$chrt[which(chisq.stat.table$padj<0.1&grep
                                    seq(0.1,min(qval.mat.plot),length.out=49)),
                                  colorRampPalette(c("white","red"))(50))
   
-  pdf(paste0("TCGA_phase/X_chrom_deseq/plots/arm_overlaps_",sub.coh,
+  pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/recover/arm_overlaps_",sub.coh,
              "_hypergeom_x_gain.pdf"),
       width=10.8125,height=3.9375)
   
@@ -642,12 +642,12 @@ merge.table<-merge(merge.table,y.bool.dt[,c("sample_id",
 merge.table$aneuploidy_score<-rowSums(abs(merge.table[,autosome.order[
   1:(length(autosome.order)-2)],with=FALSE]))
 
-write.table(merge.table,"TCGA_phase/X_chrom_deseq/arm_aneu_scores_xaiy.txt",
+write.table(merge.table,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/arm_aneu_scores_xaiy.txt",
             sep='\t',quote=F,row.names=F)
 
 write.table(merge.table[,colnames(merge.table)%in%c("sample_id","cohort","sex",
                                                     "Xap","Xaq","Xip","Xiq"),with=FALSE],
-            "TCGA_phase/X_chrom_deseq/xa_xi_aneuploidy.txt",
+            "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/xa_xi_aneuploidy.txt",
             sep='\t',quote=F,row.names=F)
 
 merge.in.mat<-merge(auto.bool.dt[auto.bool.dt$cohort%in%c("CRC"),
@@ -702,7 +702,7 @@ merge.in.mat<-merge.in.mat[order(merge.in.mat$cohort,-merge.in.mat[["Xap"]],
                                  -merge.in.mat[["Xiq"]],-merge.in.mat[["Yp"]],
                                  -merge.in.mat[["Yq"]]),]
 
-tcga.colors<-fread("ref/TCGA_hex.tsv")
+tcga.colors<-fread("/czdata/mleventh/ref/TCGA_hex.tsv")
 tcga.colors$`Study Abbreviation`[tcga.colors$`Study Abbreviation`%in%c("COAD")]<-"CRC"
 
 color.vec<-c()
@@ -801,7 +801,7 @@ draw(p1, annotation_legend_side = "right")
 dev.off()
 
 ## all right now the whole darn thing
-merge.table<-fread("TCGA_phase/X_chrom_deseq/arm_aneu_scores_xaiy.txt")
+merge.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/arm_aneu_scores_xaiy.txt")
 
 ## hierarchically cluster within cohorts based on autosomes
 data_list <- split(merge.table[, colnames(merge.table)%in%
@@ -827,7 +827,7 @@ plot.mat.order<-t(plot.mat[,!colnames(plot.mat)%in%c("sample_id","cohort","sex",
                                                      "aneuploidy_score","PAR1","PAR2"),
                            with=FALSE])
 
-tcga.colors<-fread("ref/TCGA_hex.tsv")
+tcga.colors<-fread("/czdata/mleventh/ref/TCGA_hex.tsv")
 tcga.colors$`Study Abbreviation`[tcga.colors$`Study Abbreviation`%in%c("COAD")]<-"CRC"
 
 color.vec<-c()
@@ -1044,7 +1044,7 @@ chisq.stat.table$intersect_perc<-chisq.stat.table$intersect_size/chisq.stat.tabl
 chisq.sub<-chisq.stat.table[!((grepl("Xa",chisq.stat.table$x_chrom)&grepl("Xa",chisq.stat.table$autosome))|
                                 (grepl("Xi",chisq.stat.table$x_chrom)&grepl("Xi",chisq.stat.table$autosome))|
                                  (grepl("Y",chisq.stat.table$x_chrom)&grepl("Y",chisq.stat.table$autosome)))]
-write.table(chisq.sub,"TCGA_phase/X_chrom_deseq/aneuploidy_test_hypergeom_XY_only.txt",
+write.table(chisq.sub,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/aneuploidy_test_hypergeom_XY_only.txt",
             sep='\t',quote=F,row.names=F)
 
 chisq.sub$group<-paste0(gsub("p|q","",chisq.sub$x_chrom)," vs ",gsub("p|q","",
@@ -1068,7 +1068,7 @@ col_fun = circlize::colorRamp2(c(seq(1,0.1,length.out=1),
                                  seq(0.1,min(qval.mat.plot),length.out=49)),
                                colorRampPalette(c("white","red"))(50))
 
-pdf(paste0("TCGA_phase/X_chrom_deseq/plots/Xa_vs_xi_vs_y_hypergeom_underrep.pdf"),
+pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/Xa_vs_xi_vs_y_hypergeom_underrep.pdf"),
     width=7.010417,height=1.437500)
 
 
@@ -1164,7 +1164,7 @@ chisq.stat.table$intersect_perc<-chisq.stat.table$intersect_size/chisq.stat.tabl
 chisq.sub<-chisq.stat.table[!((grepl("Xa",chisq.stat.table$x_chrom)&grepl("Xa",chisq.stat.table$autosome))|
                                 (grepl("Xi",chisq.stat.table$x_chrom)&grepl("Xi",chisq.stat.table$autosome))|
                                 (grepl("Y",chisq.stat.table$x_chrom)&grepl("Y",chisq.stat.table$autosome)))]
-write.table(chisq.sub,"TCGA_phase/X_chrom_deseq/aneuploidy_test_hypergeom_XY_only_overrep.txt",
+write.table(chisq.sub,"/czlab/mleventh/TCGA_phase/X_chrom_deseq/aneuploidy_test_hypergeom_XY_only_overrep.txt",
             sep='\t',quote=F,row.names=F)
 
 chisq.sub$group<-paste0(gsub("p|q","",chisq.sub$x_chrom)," vs ",gsub("p|q","",
@@ -1188,7 +1188,7 @@ col_fun = circlize::colorRamp2(c(seq(1,0.1,length.out=1),
                                  seq(0.1,min(qval.mat.plot),length.out=49)),
                                colorRampPalette(c("white","red"))(50))
 
-pdf(paste0("TCGA_phase/X_chrom_deseq/plots/Xa_vs_xi_vs_y_hypergeom_disjoint_overrep.pdf"),
+pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/Xa_vs_xi_vs_y_hypergeom_disjoint_overrep.pdf"),
     width=7.010417,height=1.437500)
 
 
@@ -1216,7 +1216,7 @@ dev.off()
 
 
 ## replot for just CRC in fig 2
-merge.table<-fread("TCGA_phase/X_chrom_deseq/arm_aneu_scores_xaiy.txt")
+merge.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/arm_aneu_scores_xaiy.txt")
 
 merge.table.mat<-data.matrix(merge.table[merge.table$cohort%in%c("CRC"),
                                          !colnames(merge.table)%in%
@@ -1232,7 +1232,7 @@ col_fun = colorRamp2(c(seq(-1,0,length.out=ceiling(51/2)+1),
 arm.dist<-dist(merge.table.mat[,c("Xap","Xaq")])
 armclust<-hclust(arm.dist)
 
-pdf(paste0("TCGA_phase/X_chrom_deseq/plots/CRC_Xa_aneuploid.pdf"),
+pdf(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/CRC_Xa_aneuploid.pdf"),
     width=7.010417,height=1.437500)
 
 p1<-Heatmap(merge.table.mat,
