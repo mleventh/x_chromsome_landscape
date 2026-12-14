@@ -5,12 +5,12 @@ library(DESeq2)
 
 #CRC
 dds<-readRDS(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/CRC_Xa_copies_sex_aneu_flat.rds"))
+  "TCGA_phase/X_chrom_deseq/nomol/november_freeze/CRC_Xa_copies_sex_aneu_flat.rds"))
 
 res<-results(dds,name="Xa_copies")
 
 traj.df<-fread(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xa_CN_covar_absolute_aneu_sex_CRC_flat.txt")
+  "TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xa_CN_covar_aneu_sex_CRC_flat.txt")
 
 traj.df$stat<-res$stat
 
@@ -116,22 +116,22 @@ ggplot(pathway.plot.order.x, aes(y=reorder(pathway,
   ylab('enriched pathways')+
   xlim(0,2.5)
 ggsave(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/CRC",
+  "TCGA_phase/X_chrom_deseq/november_freeze/CRC",
   "_Xa_gain_enriched_pathways_flat_hallmark.pdf"),
   width=3.145833,height=2.635417)
 ggsave(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/CRC",
+  "TCGA_phase/X_chrom_deseq/november_freeze/CRC",
   "_Xa_gain_enriched_pathways_flat_hallmark.png"),
   width=3.145833,height=2.635417)
 
 #OV
 dds<-readRDS(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_copies_sex_aneu_flat.rds"))
+  "TCGA_phase/X_chrom_deseq/nomol/november_freeze/OV_Xi_copies_sex_aneu_flat.rds"))
 
 res<-results(dds,name="Xi_copies")
 
 traj.df<-fread(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xi_CN_covar_absolute_aneu_sex_OV_flat.txt")
+  "TCGA_phase/X_chrom_deseq/nomol/november_freeze/shrink_LFC_results__Xi_CN_covar_aneu_sex_OV_flat.txt")
 
 traj.df$stat<-res$stat
 
@@ -236,11 +236,11 @@ ggplot(pathway.plot.order.x[1:10,]
   ylab('enriched pathways')+
   xlim(-3,0)
 ggsave(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/OV",
+  "TCGA_phase/X_chrom_deseq/november_freeze/OV",
   "_Xi_loss_enriched_pathways_flat_hallmark_subset.pdf"),
   width=3.145833,height=2.4194)
 ggsave(paste0(
-  "/czlab/mleventh/TCGA_phase/X_chrom_deseq/november_freeze/OV",
+  "TCGA_phase/X_chrom_deseq/november_freeze/OV",
   "_Xi_loss_enriched_pathways_flat_hallmark_subset.png"),
   width=3.145833,height=2.4194)
 

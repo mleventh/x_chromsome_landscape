@@ -10,7 +10,7 @@ library(glue)
 #   rep2_ranges <- GenomicRanges::makeGRangesFromDataFrame(rep2_anchor)
 #   
 #   # adjust seq levels
-#   chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
+#   chr.sizes<-fread("GRCh38/ChrArms.txt")
 #   chr.sizes$chrom<-gsub("chr|p|q","",chr.sizes$label)
 #   
 #   megabase.bins<-data.table()
@@ -28,13 +28,13 @@ library(glue)
 #   
 #   if(cohort%in%c("UCEC","OV","UCS","CESC")){
 #     seg.assign<-fread(glue(
-#       "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
+#       "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
 #   }else{
 #     seg.assign<-fread(glue(
-#       "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+#       "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
 #   }
 #   
-#   ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+#   ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
 #   
 #   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
 #     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -100,7 +100,7 @@ hypergeom_test<-function(x,m,n,k){
   return(1-phyper(x-1,m,n-m,k))
 }
 
-gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
+gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
 
 colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 
@@ -115,9 +115,9 @@ gencode$gene_type<-gsub(
                        'gene_type \\"[0-9A-Za-z-\\._]+'))
 
 ## just plot the counts of the individual tumor suppresors ya dink
-dds<-readRDS("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/OV_Xi_copies_sex_aneu_flat.rds")
+dds<-readRDS("TCGA_phase/X_chrom_deseq/nomol/OV_Xi_copies_sex_aneu_flat.rds")
 
-deseq.res<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/nomol/shrink_LFC_results__Xi_CN_covar_absolute_aneu_sex_OV_flat.txt")
+deseq.res<-fread("TCGA_phase/X_chrom_deseq/nomol/shrink_LFC_results__Xi_CN_covar_aneu_sex_OV_flat.txt")
 
 # andylist<-fread("CGC_ref/merged_driver_table.tsv")
 andylist<-fread("CGC_ref/Oncogene_list_cancerGeneList.tsv")
@@ -154,7 +154,7 @@ cohort<-c("OV")
 arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 
-ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
 ov.pur.ploid.tmp$cohort<-cohort
 if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid.tmp)){
   ov.pur.ploid.tmp$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid.tmp$abs2_manual_review_ploidy)
@@ -164,19 +164,19 @@ ov.pur.ploid.tmp<-ov.pur.ploid.tmp[!duplicated(ov.pur.ploid.tmp$tumor_submitter_
 ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
 
 
-if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                      "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
-  female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
+if(file.exists(paste0("TCGA_phase/",cohort,
+                      "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
+  female.arm<-fread(paste0("TCGA_phase/",cohort,
+                           "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
   female.arm$cohort<-cohort
 }else{
   female.arm<-data.table()
 }
 
-if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                      "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
-  male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                         "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
+if(file.exists(paste0("TCGA_phase/",cohort,
+                      "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
+  male.arm<-fread(paste0("TCGA_phase/",cohort,
+                         "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
   male.arm$cohort<-cohort
 }else{
   male.arm<-data.table()
@@ -220,7 +220,7 @@ auto.medians.all<-matrixStats::rowMedians(data.matrix(dat.mat.a[,4:(ncol(dat.mat
                                                         dat.mat.b[,4:(ncol(dat.mat.b)-2)]),na.rm=TRUE)
 
 # ov.pur.ploid<-fread(glue(
-#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
+#   "TCGA_terra_metadata/{cohort}.tsv"))
 participants<-dir("TCGA_terra_metadata/",pattern="participant.tsv")
 participant.tables<-data.table()
 
@@ -264,8 +264,8 @@ auto.hap.stdev<-apply(data.matrix(cbind(dat.mat.a.fem[,4:(ncol(dat.mat.a)-2)],
                       na.rm=TRUE)
 
 ## bring in the allele fractions
-in.mat.a<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xa_allele_frac.txt"))
-in.mat.b<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xi_allele_frac.txt"))
+in.mat.a<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xa_allele_frac.txt"))
+in.mat.b<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xi_allele_frac.txt"))
 
 ## bring in mutations
 patterns <- c("OV", sub.genes,"Hugo_Symbol")
@@ -357,7 +357,7 @@ for(i in 1:length(sub.genes)){
   heat.mat<-rbind(heat.mat,res.mat)
 }
 
-write.table(heat.mat,"/czlab/mleventh/X_chrom_deseq/exclusivity_heatmap.txt",
+write.table(heat.mat,"X_chrom_deseq/exclusivity_heatmap.txt",
             sep='\t',quote=F,row.names=F)
 heat.mat<-gsub("_"," ",heat.mat)
 heat.mat[heat.mat=="Frame Shift Ins"|heat.mat=="Frame Shift Del"]<-"Frame Shift"
@@ -377,7 +377,7 @@ condition.rows<-data.frame(factor(c(rep("KDM6A",3),rep("KDM5C",3),
                                     rep("DDX3X",3)),levels=c("KDM6A","KDM5C","DDX3X")))
 rownames(heat.mat.order)<-gsub("KDM5C |KDM6A |DDX3X ","",rownames(heat.mat.order))
 
-pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/OV_Xi_loss_Xa_exclusivity_difforder_rename.pdf",
+pdf("TCGA_phase/X_chrom_deseq/plots/OV_Xi_loss_Xa_exclusivity_difforder_rename.pdf",
     width=6.9384,height=2.229167)
 p1<-Heatmap(heat.mat.order,
             name="Alteration",

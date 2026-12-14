@@ -60,7 +60,7 @@ segfile<-fread("data/OmicsCNSegmentsWGS.csv")
 ##metadata file
 ov.pur.ploid<-fread(glue("data/CCLE_phase.tsv"))
 
-if(file.exists("AS_CN_analyze/review/recover/CN_annotated_segfiles.txt")){
+if(file.exists("AS_CN_analyze/CN_annotated_segfiles.txt")){
   segfiles<-unique(segfile$ModelID)
   
   collected.segs<-data.table()
@@ -107,16 +107,16 @@ if(file.exists("AS_CN_analyze/review/recover/CN_annotated_segfiles.txt")){
   }
   
   dir.create("AS_CN_analyze/")
-  dir.create(glue("AS_CN_analyze/review/"))
-  dir.create(glue("AS_CN_analyze/review/recover"))
+  dir.create(glue("AS_CN_analyze/"))
+  dir.create(glue("AS_CN_analyze/recover"))
   write.table(collected.segs,glue(
-    "AS_CN_analyze/review/recover/CN_annotated_segfiles.txt"),
+    "AS_CN_analyze/CN_annotated_segfiles.txt"),
     sep='\t',quote=F,row.names=F)
   
   segcompile<-collected.segs
 
 }else{
-  segcompile<-fread("AS_CN_analyze/review/recover/CN_annotated_segfiles.txt")
+  segcompile<-fread("AS_CN_analyze/CN_annotated_segfiles.txt")
 }
 segcompile$length<-abs(segcompile$End-segcompile$Start)
 seg.x<-segcompile[segcompile$Chrom%in%c("chrX")&
@@ -143,20 +143,20 @@ flat.examples.rev<-flat.examples
 dir.create(glue(
   "CN_summary_dat/"))
 dir.create(glue(
-  "CN_summary_dat/review/"))
+  "CN_summary_dat/"))
 dir.create(glue(
-  "CN_summary_dat/review/recover/"))
+  "CN_summary_dat/"))
 write.table(data.table(sample_id=flat.examples.rev),glue(
-  "CN_summary_dat/review/recover/flat_samples.txt"),
+  "CN_summary_dat/flat_samples.txt"),
   sep='\t',row.names=FALSE,quote=F)
 
 participant<-metadata
 
 file.prna<-dir(direc.rna,pattern="chrX")
 
-# direc.phase<-paste0("/czlab/mleventh/TCGA_phase/",
+# direc.phase<-paste0("TCGA_phase/",
 #                     cohort,"/AD_corrected_read_counts/refilter/")
-#direc.phase<-"/czlab/mleventh/TCGA_phase/OV_inocras/AD_corrected_read_counts/"
+#direc.phase<-"TCGA_phase/OV_inocras/AD_corrected_read_counts/"
 file.phase<-dir(direc.phase)
 
 #filenames<-gsub("_RNA_VAF_at_DNA_locus_chrX.txt","",file.prna)
@@ -166,9 +166,9 @@ filenames.phase<-gsub("_AD_corrected_read_counts.txt","",file.phase)
 file.phase.match<-file.phase[match(filenames,filenames.phase)]
 
 # phase_file<-glue(
-#   '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz')
+#   'TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz')
 # # phase_file<-glue(
-# #   '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/eagle_outs/OV_complete_X.vcf.gz')
+# #   'TCGA_phase/{cohort}/allelic_counts/eagle_outs/OV_complete_X.vcf.gz')
 
 cn.segs<-fread(glue(
   "{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))
@@ -190,7 +190,7 @@ gencode.exon<-gencode[gencode$V3%in%c("exon","UTR")&
 
 ## test more complicated cases
 
-flat.files<-fread(glue("CN_summary_dat/review/recover/flat_samples.txt"))
+flat.files<-fread(glue("CN_summary_dat/flat_samples.txt"))
 ratio.files<-filenames[
   !filenames%in%c(flat.files$sample)&
     filenames%in%participant$cell_line_name_stripped[

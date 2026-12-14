@@ -67,7 +67,7 @@ context83<-c('Cdel1', 'Cdel2', 'Cdel3', 'Cdel4', 'Cdel5', 'Cdel6+',
              '2delm1', '3delm1', '3delm2', '4delm1', '4delm2', '4delm3',
              '5+delm1', '5+delm2', '5+delm3', '5+delm4', '5+delm5+')
 
-chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.sizes<-fread("GRCh38/ChrArms.txt")
 
 # cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
 #                "HNSC","KICH","KIRC","KIRP","LIHC","LUAD","LUSC","DLBC","MESO",
@@ -99,7 +99,7 @@ option_list <- parse_args(OptionParser(
 cohort<-option_list$cohort
 signature<-option_list$mode
 
-snv<-fread("/czdata/mleventh/TCGA_phase/somatic_mafs/consensus/combined_freeze_01_30_2026.refined_PM.dedup.msindel_annotated.intersection.tsv",
+snv<-fread("TCGA_phase/somatic_mafs/consensus/combined_freeze_01_30_2026.refined_PM.dedup.msindel_annotated.intersection.tsv",
            select=c("Hugo_Symbol","Chromosome","Variant_Classification","Variant_Type","Tumor_Sample_Barcode",
                     "cohort_id","Is_microsatellite","Reference_Allele",
                     "Tumor_Seq_Allele2","ref_context","Start_position","End_position"))
@@ -108,7 +108,7 @@ weight.dict<-fread(paste0(
   "TCGA_mutation_sigs/sig-pcawg-intersect-20260730/weight_dictionaries/",
   cohort,"_weight_dict.txt"))
 
-fa <- FaFile("/czdata/References/GRCh38/hg38.fa")
+fa <- FaFile("GRCh38/hg38.fa")
 
 snvs<-snv[!snv$Is_microsatellite&
             snv$cohort_id%in%cohort]

@@ -131,8 +131,8 @@ col_fun <- colorRamp2(c(seq(0,1,length.out=ceiling(51/2)+1),
                       c(colorRampPalette(c("blue","white","red"))(52)))
 
 # ov.pur.ploid<-fread(glue(
-#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
-ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+#   "TCGA_terra_metadata/{cohort}.tsv"))
+ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
 
 if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
   ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -148,7 +148,7 @@ non.wgd.tumors<-ov.pur.ploid$tumor_submitter_id[
 ## split into a WGD matrix and a non-WGD matrix
 for(cohort in c(cohort.list)){
   print(cohort)
-  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -163,7 +163,7 @@ for(cohort in c(cohort.list)){
   
   
   segcompile<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/all_allele_frac.txt"))
+      "TCGA_phase/{cohort}/AS_CN_analyze/all_allele_frac.txt"))
   segcompile$haplotype<-segcompile$haploytpe
   
   ## change resolution to 100kb
@@ -179,7 +179,7 @@ for(cohort in c(cohort.list)){
   
   ## do allele specific ploidies now with X chrom determination at 
   ## arm level
-  chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+  chr.arms<-fread("GRCh38/ChrArms.txt")
   
   p.bound<-chr.arms[grep("q",chr.arms$label),c("label","left"),
                     with=FALSE]
@@ -209,8 +209,8 @@ for(cohort in c(cohort.list)){
                                                         "end")]
   segcompile.merge[,"total_mean":=median(total_cn,na.rm=TRUE),by=c("chr_arm",
                                                                    "sample_id")]
-  in.mat.a<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xa_allele_frac.txt"))
-  in.mat.b<-fread(glue("/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/Xi_allele_frac.txt"))
+  in.mat.a<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xa_allele_frac.txt"))
+  in.mat.b<-fread(glue("TCGA_phase/{cohort}/AS_CN_analyze/Xi_allele_frac.txt"))
   
   ## if ovarian, switch Xa and Xi for TCGA-31-1950-01A
   if(cohort%in%c("OV")){
@@ -369,26 +369,26 @@ condition.annos<-data.table(cohort=total.cohort.rows,
                             gain_status=total.gain.rows,
                             sample=rownames(total.a))
 
-write.table(total.a,"/czlab/mleventh/TCGA_phase/female_x_combine/female_Xa_BRCA_UCEC_combine.txt",
+write.table(total.a,"TCGA_phase/female_x_combine/female_Xa_BRCA_UCEC_combine.txt",
             sep='\t',quote=F,row.names=TRUE)
-write.table(total.b,"/czlab/mleventh/TCGA_phase/female_x_combine/female_Xi_BRCA_UCEC_combine.txt",
+write.table(total.b,"TCGA_phase/female_x_combine/female_Xi_BRCA_UCEC_combine.txt",
             sep='\t',quote=F,row.names=TRUE)
-write.table(condition.annos,"/czlab/mleventh/TCGA_phase/female_x_combine/female_BRCA_UCEC_annotations.txt",
+write.table(condition.annos,"TCGA_phase/female_x_combine/female_BRCA_UCEC_annotations.txt",
             sep='\t',quote=F,row.names=FALSE)
 
-total.a<-fread("/czlab/mleventh/TCGA_phase/female_x_combine/female_Xa_BRCA_UCEC_combine.txt")
+total.a<-fread("TCGA_phase/female_x_combine/female_Xa_BRCA_UCEC_combine.txt")
 
 #in.mat.plot.a<-data.matrix(total.a[,2:ncol(total.a),with=FALSE])
 in.mat.plot.a<-data.matrix(total.a)
 rownames(in.mat.plot.a)<-total.a$V1
 
-total.b<-fread("/czlab/mleventh/TCGA_phase/female_x_combine/female_Xi_BRCA_UCEC_combine.txt")
+total.b<-fread("TCGA_phase/female_x_combine/female_Xi_BRCA_UCEC_combine.txt")
 
 #in.mat.plot.b<-data.matrix(total.b[,2:ncol(total.b),with=FALSE])
 in.mat.plot.b<-data.matrix(total.b)
 rownames(in.mat.plot.b)<-total.b$V1
 
-condition.df<-fread("/czlab/mleventh/TCGA_phase/female_x_combine/female_BRCA_UCEC_annotations.txt")
+condition.df<-fread("TCGA_phase/female_x_combine/female_BRCA_UCEC_annotations.txt")
 
 pancan.rna<-fread(cmd="zcat RNAseq_ref/tcga_RSEM_gene_tpm.gz | grep ENSG00000229807.9")
 pancan.rna.head<-fread("RNAseq_ref/tcga_RSEM_gene_tpm.gz",
@@ -484,7 +484,7 @@ subtype.comb<-c()
 all.subs.comb<-c()
 
 for(cohort in unique(condition.df$cohort)){
-  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -583,7 +583,7 @@ wgd.rows<-rep("no WGD",nrow(in.mat.plot.a))
 wgd.tumors<-c()
 for(cohort in c("OV","BRCA","UCEC","UCS","CESC"
                 )){
-  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -629,13 +629,13 @@ conv.dims<-multi_heatmap_convert(row_height=cell.len)
 in.mat.plot.a[is.na(in.mat.plot.a)]<-1
 in.mat.plot.b[is.na(in.mat.plot.b)]<-1
 
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/cohort_arm_clust_female_resize.pdf",
 #     width=4,height=conv.dims$slope*maxrow + conv.dims$intercept)
 
-dir.create(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots"))
-# pdf(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots/female_summary_Xa_Xi_WGD_split.pdf"),
+dir.create(glue("TCGA_phase/female_x_combine/plots"))
+# pdf(glue("TCGA_phase/female_x_combine/plots/female_summary_Xa_Xi_WGD_split.pdf"),
 #     width=6.2407,height=3.2696+4*conv.factor)
-pdf(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots/OV_summary_Xa_Xi_WGD_split_Xireclust.pdf"),
+pdf(glue("TCGA_phase/female_x_combine/plots/OV_summary_Xa_Xi_WGD_split_Xireclust.pdf"),
     width=6.52,height=3.2696+4*conv.factor)
 p1<-Heatmap(in.mat.plot.a,
             name="X:autosome copy ratio",
@@ -681,7 +681,7 @@ draw(p2+p1)
 dev.off()
 
 ## X only
-pdf(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots/OV_summary_Xi_WGD_split.pdf"),
+pdf(glue("TCGA_phase/female_x_combine/plots/OV_summary_Xi_WGD_split.pdf"),
     width=6.52,height=3.2696+4*conv.factor)
 p1<-Heatmap(in.mat.plot.b,
             name="X:autosome copy ratio",
@@ -707,7 +707,7 @@ draw(p1)
 dev.off()
 
 ## subset to basal BRCA and CN high UCEC
-brca.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/BRCA_review.tsv"))
+brca.pur.ploid<-fread(glue("TCGA_terra_metadata/BRCA.tsv"))
 # basal.brca.a<-in.mat.plot.a[gsub("-[0-9A-Z]+$","",rownames(in.mat.plot.a))%in%
 #                                    ellrott.anno$sample_id[grepl("BRCA",ellrott.anno$Labels)#&
 #                                                             #ellrott.anno$Cluster_name%in%c("Basal")
@@ -724,7 +724,7 @@ basal.brca.b<-in.mat.plot.b[#gsub("-[0-9A-Z]+$","",rownames(in.mat.plot.b))%in%
                              # ellrott.anno$sample_id&
                               rownames(in.mat.plot.b)%in%brca.pur.ploid$tumor_submitter_id,]
 
-ucec.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/UCEC_review.tsv"))
+ucec.pur.ploid<-fread(glue("TCGA_terra_metadata/UCEC.tsv"))
 cn.ucec.a<-in.mat.plot.a[#gsub("-[0-9A-Z]+$","",rownames(in.mat.plot.a))%in%
                           # ellrott.anno$sample_id&
                            rownames(in.mat.plot.a)%in%ucec.pur.ploid$tumor_submitter_id,]
@@ -737,7 +737,7 @@ wgd.rows.brca<-rep("no WGD",nrow(basal.brca.a))
 wgd.rows.ucec<-rep("no WGD",nrow(cn.ucec.a))
 
 for(cohort in c("BRCA","UCEC")){
-  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -804,7 +804,7 @@ row_ha_brca <- HeatmapAnnotation(df=exp.df[exp.df$sample_id%in%
                             ),
                             which="row")
 
-pdf(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots/BRCA_basal_Xireclust_all_subtype.pdf"),
+pdf(glue("TCGA_phase/female_x_combine/plots/BRCA_basal_Xireclust_all_subtype.pdf"),
     width=6.8957/2,height=2.381)
 
 p1<-Heatmap(basal.brca.a,
@@ -858,7 +858,7 @@ h <- ComplexHeatmap:::height(testheat)
 
 h_inch <- convertY(h, "mm", valueOnly = TRUE)/nrow(basal.brca.a)
 
-pdf(glue("/czlab/mleventh/TCGA_phase/female_x_combine/plots/UCEC_CN_high_Xireclust_all_subtype.pdf"),
+pdf(glue("TCGA_phase/female_x_combine/plots/UCEC_CN_high_Xireclust_all_subtype.pdf"),
     width=6.8957/2,height=2.381)
 p1<-Heatmap(cn.ucec.a,
             name="X:autosome\ncopy ratio",

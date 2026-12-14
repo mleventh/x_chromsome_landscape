@@ -66,7 +66,7 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
 
 #cohort.list<-c("ACC","BRCA","LGG","UCEC")
 
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 chr.arms.p<-chr.arms[grep("p",chr.arms$label),]
 
 chrxp<-chr.arms[chr.arms$label%in%c("chrXp")]
@@ -77,15 +77,15 @@ classified.segs<-data.table()
 for(cohort in c(cohort)){
   print(cohort)
   if(!cohort%in%c("OV_inocras")){
-    individ<-fread(paste0("/czdata/mleventh/TCGA_terra_metadata/",cohort,"_participant.tsv"))
+    individ<-fread(paste0("TCGA_terra_metadata/",cohort,"_participant.tsv"))
     segdat<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/recover/CN_annotated_segfiles.txt"))
+      "TCGA_phase/{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))
     # segdat<-segdat[gsub("-01[A-Z]","",segdat$sample_id)%in%individ$submitter_id[
     #  individ$gender%in%c("female")]]
   }else{
     samp.sex<-"female"
     segdat<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/recover/CN_annotated_segfiles.txt"))
+      "TCGA_phase/{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))
   }
   
   segdat$Chromosome<-gsub("chr","",segdat$Chromosome)
@@ -93,16 +93,16 @@ for(cohort in c(cohort)){
   
   if(cohort%in%c("OV_inocras","UCEC","UCS","CESC","OV")){
     seg.assign<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
+      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
   }else{
     # seg.assign<-fread(glue(
-    #   "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
+    #   "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
     if(file.exists(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
+      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
       
       
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+        "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
     }else{
       next
     }
@@ -115,7 +115,7 @@ for(cohort in c(cohort)){
   seg.assign$Chromosome<-gsub("chr","",seg.assign$Chromosome)
   
   chrt<-cohort
-  ov.pur.ploid<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -133,13 +133,13 @@ for(cohort in c(cohort)){
     
     ## bring in the phased data
     if(file.exists(paste0(
-      "/czlab/mleventh/TCGA_phase/",cohort,
-      "/RNA_correct_phase/DNA_CN/review/recover/",samp,"_RNA_phase.txt"))){
+      "TCGA_phase/",cohort,
+      "/RNA_correct_phase/DNA_CN/",samp,"_RNA_phase.txt"))){
       phase.in<-fread(paste0(
-        "/czlab/mleventh/TCGA_phase/",cohort,
-        "/RNA_correct_phase/DNA_CN/review/recover/",samp,"_RNA_phase.txt"))
+        "TCGA_phase/",cohort,
+        "/RNA_correct_phase/DNA_CN/",samp,"_RNA_phase.txt"))
       
-      phase.in.auto<-fread(paste0("/czlab/mleventh/TCGA_phase/",
+      phase.in.auto<-fread(paste0("TCGA_phase/",
                                   cohort,"/AD_corrected_read_counts/refilter/",samp,
                                   "_AD_corrected_read_counts.txt"))
       colnames(phase.in.auto)[1:3]<-c("chr","start","end")
@@ -156,7 +156,7 @@ for(cohort in c(cohort)){
       combine.phase<-rbind(phase.in,phase.in.auto[!phase.in.auto$chr%in%
                                                     c("X")],fill=TRUE)
     }else{
-      combine.phase<-fread(paste0("/czlab/mleventh/TCGA_phase/",
+      combine.phase<-fread(paste0("TCGA_phase/",
                                   cohort,"/AD_corrected_read_counts/refilter/",samp,
                                   "_AD_corrected_read_counts.txt"))
       colnames(combine.phase)[1:3]<-c("chr","start","end")
@@ -435,13 +435,13 @@ for(cohort in c(cohort)){
     #   complex.dt<-rbind(complex.dt,tmp.dt,fill=TRUE)
     # }
   }
-  dir.create("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/classified_segs/all_chrom/")
-  dir.create("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/all_chrom_thrip/")
-  # write.table(complex.dt,paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/all_chrom_thrip/complex_event_count_review_withmet_strict_",
+  dir.create("TCGA_phase/X_chrom_deseq/classified_segs/all_chrom/")
+  dir.create("TCGA_phase/X_chrom_deseq/all_chrom_thrip/")
+  # write.table(complex.dt,paste0("TCGA_phase/X_chrom_deseq/all_chrom_thrip/complex_event_count_withmet_strict_",
   #                               cohort,"_subclonal.txt"),
   #             sep='\t',quote=F,row.names=F)
   
-  write.table(classified.segs,paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/august_update/classified_segs/all_chrom/CN_segment_clonal_eval_",
+  write.table(classified.segs,paste0("TCGA_phase/X_chrom_deseq/august_update/classified_segs/all_chrom/CN_segment_clonal_eval_",
                                      cohort,".txt"),
               sep='\t',quote=F,row.names=F)
 }
@@ -449,19 +449,19 @@ for(cohort in c(cohort)){
 
 
 ## merge per-cohort res
-# cohort.files<-dir("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/",
+# cohort.files<-dir("TCGA_phase/X_chrom_deseq/",
 #                   pattern="_subclonal.txt")
 # 
 # complex.dt<-data.table()
 # for(i in 1:length(cohort.files)){
-#   tmp.file<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/",
+#   tmp.file<-fread(paste0("TCGA_phase/X_chrom_deseq/",
 #                   cohort.files[i]))
 #   complex.dt<-rbind(complex.dt,tmp.file)
 # }
 # 
-# write.table(complex.dt,paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/complex_event_count_review_withmet_strict_subclonal.txt"),
+# write.table(complex.dt,paste0("TCGA_phase/X_chrom_deseq/complex_event_count_withmet_strict_subclonal.txt"),
 #             sep='\t',quote=F,row.names=F)
-# prev.res<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/complex_event_count_review_withmet_strict.txt")
+# prev.res<-fread("TCGA_phase/X_chrom_deseq/complex_event_count_withmet_strict.txt")
 # #diagnostic
 # complex.dt[complex.dt$sample_id%in%prev.res$sample_id[!grepl("No",prev.res$complex_category)]&complex.dt$cohort%in%c("UCS")&
 #              grepl("No",complex.dt$complex_category)][order(complex.dt$sample_id[

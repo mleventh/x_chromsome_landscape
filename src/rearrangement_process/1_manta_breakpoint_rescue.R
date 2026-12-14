@@ -76,7 +76,7 @@ for(cohort in cohort.list){
       
       
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+        "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
     }else{
       next
     }
@@ -166,9 +166,9 @@ for(cohort in cohort.list){
     bkpt.interest$end<-bkpt.interest$pos
     
     ## try to recover with manta
-    if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",cohort,"/manta_outs/",
+    if(file.exists(paste0("TCGA_phase/",cohort,"/manta_outs/",
                           samp,".tsv"))){
-      manta.file<-fread(paste0("/czdata/mleventh/TCGA_phase/",cohort,"/manta_outs/",
+      manta.file<-fread(paste0("TCGA_phase/",cohort,"/manta_outs/",
                                samp,".tsv"))
       manta.x.som<-manta.file#[manta.file$somatic==1]
       manta.x.som$chr1[manta.x.som$chr1%in%c(23)]<-"X"

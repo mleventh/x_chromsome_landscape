@@ -53,7 +53,7 @@ if(chrt%in%c("CRC")){
 ## These were downloaded from the GDC
   load(
     glue(
-      '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-COAD_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+      'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-COAD_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
   tpm.ov.xist.colo<-data.table(data@assays@data$unstranded)
   colnames(tpm.ov.xist.colo)<-data@colData$sample
   tpm.ov.xist.colo$gene_name<-data@rowRanges$gene_name
@@ -66,7 +66,7 @@ if(chrt%in%c("CRC")){
   
   load(
     glue(
-      '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-READ_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+      'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-READ_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
   tpm.ov.xist.rect<-data.table(data@assays@data$unstranded)
   colnames(tpm.ov.xist.rect)<-data@colData$sample
   tpm.ov.xist.rect$gene_name<-data@rowRanges$gene_name
@@ -92,7 +92,7 @@ if(chrt%in%c("CRC")){
 }else{
   load(
     glue(
-      '/tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-{chrt}_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
+      'tcga/open-access/gdc_data_portal/tcga_GENCODE_v36_Data/rna-seq/tcga_RNA-Seq_QUANT_RData/results/TCGA-{chrt}_TranscriptomeProfiling_GeneExpressionQuantification.RData'))
   tpm.ov.xist<-data.table(data@assays@data$unstranded)
   colnames(tpm.ov.xist)<-data@colData$sample
   tpm.ov.xist$gene_name<-data@rowRanges$gene_name
@@ -129,7 +129,7 @@ aneu.score<-fread("X_chrom_deseq/arm_aneu_scores_xaiy.txt")
 ## minmax
 aneu.score$aneuploidy_score<-min_max_scale(aneu.score$aneuploidy_score)
 
-assignment.table<-fread("X_chrom_deseq/X_count_table_all_cohort_matrix_arm_separate_review_OV_loss_met.txt")
+assignment.table<-fread("X_chrom_deseq/X_count_table_all_cohort_matrix_arm_separate_OV_loss_met.txt")
 
 filtered.files<-fread("CGC_ref/TCGA_WGS_sample_decisions.tsv")
 filtered.files.keep<-filtered.files[filtered.files$`Decision 1`%in%c("keep")]
@@ -157,10 +157,10 @@ assignment.table.crc<-merge(assignment.table.crc,
 
 ## annotate for actual arm-level cn
 if(chrt%in%c("UCEC","UCS","CESC","OV")){
-  in.mat.a<-fread(glue("{chrt}/AS_CN_analyze/review/Xa_allele_frac.txt"))
-  in.mat.b<-fread(glue("/{chrt}/AS_CN_analyze/review/Xi_allele_frac.txt"))
+  in.mat.a<-fread(glue("{chrt}/AS_CN_analyze/Xa_allele_frac.txt"))
+  in.mat.b<-fread(glue("/{chrt}/AS_CN_analyze/Xi_allele_frac.txt"))
 }else if(chrt%in%c("TGCT","PRAD")){
-  in.mat.a<-fread(glue("{chrt}/AS_CN_analyze/review/Xa_allele_frac_male.txt"))
+  in.mat.a<-fread(glue("{chrt}/AS_CN_analyze/Xa_allele_frac_male.txt"))
   in.mat.a<-in.mat.a[in.mat.a$start>=2781479&in.mat.a$end<=155701383&
                        in.mat.a$end>=2781479&in.mat.a$start<=155701383,]
   in.mat.b<-data.table()
@@ -358,11 +358,11 @@ lfc.table$hgnc_symbol<-tpm.ov.xist.prot$gene_name
 
 write.table(lfc.table,
             file=paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                        "_Xa_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"),
+                        "_Xa_CN_covar_aneu_sex_",chrt,"_flat.txt"),
             sep='\t',quote=F,row.names=F)
 
 lfc.table<-fread(paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                        "_Xa_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"))
+                        "_Xa_CN_covar_aneu_sex_",chrt,"_flat.txt"))
 
 
 lfc.labeled<-lfc.table[!is.na(lfc.table$padj),]
@@ -463,7 +463,7 @@ ggsave(paste0("X_chrom_deseq/november_freeze/Xa_CN_no_x_aneu_sex_",chrt,"_flat.p
 collected.pathways<-data.table(pathway="")
 
 traj.df<-fread(paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                      "_Xa_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"))
+                      "_Xa_CN_covar_aneu_sex_",chrt,"_flat.txt"))
 
 traj.sig<-traj.df[
   !is.na(traj.df$padj)]
@@ -615,11 +615,11 @@ lfc.table$hgnc_symbol<-tpm.ov.xist.prot$gene_name
 
 write.table(lfc.table,
             file=paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                        "_Xi_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"),
+                        "_Xi_CN_covar_aneu_sex_",chrt,"_flat.txt"),
             sep='\t',quote=F,row.names=F)
 
 lfc.table<-fread(paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                        "_Xi_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"))
+                        "_Xi_CN_covar_aneu_sex_",chrt,"_flat.txt"))
 
 
 lfc.labeled<-lfc.table[!is.na(lfc.table$padj),]
@@ -720,7 +720,7 @@ ggsave(paste0("X_chrom_deseq/nomol/Xi_CN_no_x_aneu_sex_",chrt,"_flat.png"),width
 collected.pathways<-data.table(pathway="")
 
 traj.df<-fread(paste0("X_chrom_deseq/nomol/shrink_LFC_results_",
-                      "_Xi_CN_covar_absolute_aneu_sex_",chrt,"_flat.txt"))
+                      "_Xi_CN_covar_aneu_sex_",chrt,"_flat.txt"))
 
 traj.sig<-traj.df[
   !is.na(traj.df$padj)]

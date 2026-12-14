@@ -43,7 +43,7 @@ connected_component_calc <- function(in_df){
   return(connected)
 }
 
-complex.dt<-fread("X_chrom_deseq/complex_event_count_review_withmet_strict_subclonal.txt")
+complex.dt<-fread("X_chrom_deseq/complex_event_count_withmet_strict_subclonal.txt")
 
 prev.cohort<-""
 

@@ -14,14 +14,14 @@ cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
 ## plot p-values of arm-level gains and losses
 
 for(i in 1:length(cohort.list)){
-  if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",
+  if(file.exists(paste0("TCGA_phase/",
                         cohort.list[i],
                         "/gistic/gistic_outs/Xa/broad_significance_results.txt"))){
-  arm.gains.xa<-fread(paste0("/czdata/mleventh/TCGA_phase/",
+  arm.gains.xa<-fread(paste0("TCGA_phase/",
                              cohort.list[i],
                              "/gistic/gistic_outs/Xa/broad_significance_results.txt"))
   arm.gains.xa$cohort<-cohort.list[i]
-  arm.gains.xi<-fread(paste0("/czdata/mleventh/TCGA_phase/",
+  arm.gains.xi<-fread(paste0("TCGA_phase/",
                                  cohort.list[i],
                                  "/gistic/gistic_outs/Xi/broad_significance_results.txt"))
   arm.gains.xi$cohort<-cohort.list[i]
@@ -31,28 +31,28 @@ for(i in 1:length(cohort.list)){
   arm.xi<-rbind(arm.xi,arm.gains.xi)
   }
 }
-# arm.gains.gbm.xa<-fread("/czdata/mleventh/TCGA_phase/GBM/gistic/gistic_outs/Xa/broad_significance_results.txt")
+# arm.gains.gbm.xa<-fread("TCGA_phase/GBM/gistic/gistic_outs/Xa/broad_significance_results.txt")
 # arm.gains.gbm.xa$cohort<-"Glioblastoma"
 # 
-# arm.gains.gbm.xi<-fread("/czdata/mleventh/TCGA_phase/GBM/gistic/gistic_outs/Xi/broad_significance_results.txt")
+# arm.gains.gbm.xi<-fread("TCGA_phase/GBM/gistic/gistic_outs/Xi/broad_significance_results.txt")
 # arm.gains.gbm.xi$cohort<-"Glioblastoma"
 # 
-# arm.gains.uvm.xa<-fread("/czdata/mleventh/TCGA_phase/UVM/gistic/gistic_outs/Xa/broad_significance_results.txt")
+# arm.gains.uvm.xa<-fread("TCGA_phase/UVM/gistic/gistic_outs/Xa/broad_significance_results.txt")
 # arm.gains.uvm.xa$cohort<-"Uveal melanoma"
 # 
-# arm.gains.uvm.xi<-fread("/czdata/mleventh/TCGA_phase/UVM/gistic/gistic_outs/Xi/broad_significance_results.txt")
+# arm.gains.uvm.xi<-fread("TCGA_phase/UVM/gistic/gistic_outs/Xi/broad_significance_results.txt")
 # arm.gains.uvm.xi$cohort<-"Uveal melanoma"
 # 
-# arm.gains.brca.xa<-fread("/czdata/mleventh/TCGA_phase/BRCA/gistic/gistic_outs/Xa/broad_significance_results.txt")
+# arm.gains.brca.xa<-fread("TCGA_phase/BRCA/gistic/gistic_outs/Xa/broad_significance_results.txt")
 # arm.gains.brca.xa$cohort<-"Breast cancer"
 # 
-# arm.gains.brca.xi<-fread("/czdata/mleventh/TCGA_phase/BRCA/gistic/gistic_outs/Xi/broad_significance_results.txt")
+# arm.gains.brca.xi<-fread("TCGA_phase/BRCA/gistic/gistic_outs/Xi/broad_significance_results.txt")
 # arm.gains.brca.xi$cohort<-"Breast cancer"
 # 
-# arm.gains.ov.xa<-fread("/czdata/mleventh/TCGA_phase/OV_inocras/gistic/gistic_outs/Xa/broad_significance_results.txt")
+# arm.gains.ov.xa<-fread("TCGA_phase/OV_inocras/gistic/gistic_outs/Xa/broad_significance_results.txt")
 # arm.gains.ov.xa$cohort<-"Ovarian cancer"
 # 
-# arm.gains.ov.xi<-fread("/czdata/mleventh/TCGA_phase/OV_inocras/gistic/gistic_outs/Xi/broad_significance_results.txt")
+# arm.gains.ov.xi<-fread("TCGA_phase/OV_inocras/gistic/gistic_outs/Xi/broad_significance_results.txt")
 # arm.gains.ov.xi$cohort<-"Ovarian cancer"
 
 ## fill in missing arms
@@ -107,8 +107,8 @@ ggplot(data=plot.xa, aes(y=Xaq_log_amp_q_value,
         axis.title=element_text(size=18,color="black"))+
   xlab(paste0('GISTIC Xap amplification\nFDR-adjusted p-value (-log10)'))+
   ylab('GISTIC Xaq amplification\nFDR-adjusted p-value (-log10)')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_amp_fix_all.pdf"),width=10,height=7)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_amp_fix_all.png"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_amp_fix_all.pdf"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_amp_fix_all.png"),width=10,height=7)
 
 ggplot(data=plot.xa, aes(y=-log10(Xaq_del_q_value),
                          x=-log10(Xap_del_q_value)
@@ -125,8 +125,8 @@ ggplot(data=plot.xa, aes(y=-log10(Xaq_del_q_value),
         axis.title=element_text(size=18,color="black"))+
   xlab(paste0('GISTIC Xap deletion\nFDR-adjusted p-value (-log10)'))+
   ylab('GISTIC Xaq deletion\nFDR-adjusted p-value (-log10)')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_del_fix_all.pdf"),width=10,height=7)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_del_fix_all.png"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_del_fix_all.pdf"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xa_del_fix_all.png"),width=10,height=7)
 
 ggplot(data=plot.xi, aes(y=-log10(Xiq_amp_q_value),
                          x=-log10(Xip_amp_q_value)
@@ -143,8 +143,8 @@ ggplot(data=plot.xi, aes(y=-log10(Xiq_amp_q_value),
         axis.title=element_text(size=18,color="black"))+
   xlab(paste0('GISTIC Xip amplification\nFDR-adjusted p-value (-log10)'))+
   ylab('GISTIC Xiq amplification\nFDR-adjusted p-value (-log10)')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_amp_fix_allcohort.pdf"),width=10,height=7)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_amp_fix_allcohort.png"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_amp_fix_allcohort.pdf"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_amp_fix_allcohort.png"),width=10,height=7)
 
 plot.xi$Xip_log_del_q_value<-(-log10(plot.xi$Xiq_del_q_value))
 plot.xi$Xiq_log_del_q_value<-(-log10(plot.xi$Xiq_del_q_value))
@@ -167,7 +167,7 @@ ggplot(data=plot.xi, aes(y=Xiq_log_del_q_value,
         axis.title=element_text(size=18,color="black"))+
   xlab(paste0('GISTIC Xip deletion\nFDR-adjusted p-value (-log10)'))+
   ylab('GISTIC Xiq deletion\nFDR-adjusted p-value (-log10)')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_del_fix.pdf"),width=10,height=7)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_del_fix.png"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_del_fix.pdf"),width=10,height=7)
+ggsave(paste0("TCGA_phase/X_chrom_deseq/GISTIC_arm_level_pvalue_xi_del_fix.png"),width=10,height=7)
 
 ## inspect individual peaks? later, not for lab meeting

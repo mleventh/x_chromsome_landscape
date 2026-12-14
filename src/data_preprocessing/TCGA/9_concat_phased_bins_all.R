@@ -55,7 +55,7 @@ for(cohort in c(cohort)){
   female.samples<-individ$submitter_id[individ$gender%in%c("female")]
   anno.list<-anno.list[gsub("-[0-9A-Z]+$","",
                               anno.list$sample_id)%in%female.samples,]
-  direc.phase<-paste0("/czlab/mleventh/TCGA_phase/",cohort,
+  direc.phase<-paste0("TCGA_phase/",cohort,
                         "/AD_corrected_read_counts/refilter/")
   file.phase<-dir(direc.phase)
 

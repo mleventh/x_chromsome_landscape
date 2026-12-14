@@ -43,12 +43,12 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
   return(overlap_df)
 }
 
-chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.sizes<-fread("GRCh38/ChrArms.txt")
 
 chr.lens<-chr.sizes[grepl("q",chr.sizes$label),]
 chr.lens$chr<-gsub("q","",chr.lens$label)
 
-exon.lens<-fread("/czdata/mleventh/ref/exon_intervals_grch38.txt")
+exon.lens<-fread("ref/exon_intervals_grch38.txt")
 
 # cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
 #                "HNSC","KICH","KIRC","KIRP","LIHC","LUAD","LUSC","DLBC","MESO",
@@ -78,28 +78,28 @@ option_list <- parse_args(OptionParser(
 cohort<-option_list$cohort
 signature<-option_list$mode
 
-# snv<-fread("/czdata/mleventh/TCGA_phase/somatic_mafs/consensus/combined_freeze_01_30_2026.refined_PM.dedup.msindel_annotated.intersection.tsv",
+# snv<-fread("TCGA_phase/somatic_mafs/consensus/combined_freeze_01_30_2026.refined_PM.dedup.msindel_annotated.intersection.tsv",
 #            select=c("Hugo_Symbol","Chromosome","Variant_Classification","Variant_Type","Tumor_Sample_Barcode",
 #                     "cohort_id","Is_microsatellite","Reference_Allele",
 #                     "Tumor_Seq_Allele2","ref_context","Start_position","End_position"))
 
 #gencode$chr<-gsub("chr","",gencode$chr)
 
-snv<-fread("/czdata/mleventh/TCGA_phase/somatic_mafs/final_freeze/combined_11_04_2026.PM.final.tsv.gz",
+snv<-fread("TCGA_phase/somatic_mafs/final_freeze/combined_11_04_2026.PM.final.tsv.gz",
            select=c("Hugo_Symbol","Chromosome","Variant_Classification","Variant_Type","Tumor_Sample_Barcode",
                     "cohort_id",#"Is_microsatellite",
                     "Reference_Allele",
                     "Tumor_Seq_Allele2","ref_context","Start_position","End_position"))
 
-# snv<-fread(cmd="gzip -dc /czdata/mleventh/TCGA_phase/somatic_mafs/final_freeze/combined_11_04_2026.PM.final.tsv.gz | head -n 100001",
+# snv<-fread(cmd="gzip -dc TCGA_phase/somatic_mafs/final_freeze/combined_11_04_2026.PM.final.tsv.gz | head -n 100001",
 #            select=c("Hugo_Symbol","Chromosome","Variant_Classification","Variant_Type","Tumor_Sample_Barcode",
 #                     "cohort_id",#"Is_microsatellite",
 #                     "Reference_Allele",
 #                     "Tumor_Seq_Allele2","ref_context","Start_position","End_position"))
 
-#fa <- FaFile("/czdata/References/GRCh38/hg38.fa")
+#fa <- FaFile("GRCh38/hg38.fa")
 
-exon.lens<-fread("/czdata/mleventh/ref/exon_sizes_grch38.txt")
+exon.lens<-fread("ref/exon_sizes_grch38.txt")
 
 for(cohort in c(cohort)){
   print(cohort)
@@ -107,12 +107,12 @@ for(cohort in c(cohort)){
   # snv<-fread(paste0("TCGA_mutation_sigs/sig-pcawg-intersect-20260730/",
   #        cohort,"_annotated_maf.txt"))
   
-  monosomies<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/final_freeze/",
+  monosomies<-fread(paste0("TCGA_phase/snv_associations/burdens/final_freeze/",
                            cohort,
                            "_monosomy_samples_chr_nonoverlap.txt"))
   monosomies$dict<-paste0(monosomies$sample,";",monosomies$chromosome)
   
-  disomies<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/final_freeze/",
+  disomies<-fread(paste0("TCGA_phase/snv_associations/burdens/final_freeze/",
                            cohort,
                            "_disomy_samples_chr_nonoverlap.txt"))
   disomies$dict<-paste0(disomies$sample,";",disomies$chromosome)
@@ -154,26 +154,26 @@ for(cohort in c(cohort)){
   
   if(signature){
     write.table(burden.dt,
-                paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/separate_chr/coding/final_freeze/",
+                paste0("TCGA_phase/snv_associations/burdens/composite/separate_chr/coding/final_freeze/",
                        cohort,
                        "_monosomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
     
     write.table(disomy.dt,
-                paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/separate_chr/coding/final_freeze/",
+                paste0("TCGA_phase/snv_associations/burdens/composite/separate_chr/coding/final_freeze/",
                        cohort,
                        "_disomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
   }else{
-    dir.create("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/separate_chr/final_freeze/")
+    dir.create("TCGA_phase/snv_associations/burdens/composite/separate_chr/final_freeze/")
     write.table(burden.dt,
-                paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/separate_chr/coding/final_freeze/",
+                paste0("TCGA_phase/snv_associations/burdens/composite/separate_chr/coding/final_freeze/",
                        cohort,
                        "_monosomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
     
     write.table(disomy.dt,
-                paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/separate_chr/coding/final_freeze/",
+                paste0("TCGA_phase/snv_associations/burdens/composite/separate_chr/coding/final_freeze/",
                        cohort,
                        "_disomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
@@ -210,25 +210,25 @@ for(cohort in c(cohort)){
   x.burden$group<-"X"
   
   if(signature){
-    dir.create("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/coding/final_freeze")
-    write.table(disomy.dt,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/coding/final_freeze/",
+    dir.create("TCGA_phase/snv_associations/burdens/composite/coding/final_freeze")
+    write.table(disomy.dt,paste0("TCGA_phase/snv_associations/burdens/composite/coding/final_freeze/",
                              cohort,"_disomy_mutation_burden_nonoverlap.txt"),
                             sep='\t',quote=F,row.names=F)
-    write.table(x.burden,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/coding/final_freeze/",
+    write.table(x.burden,paste0("TCGA_phase/snv_associations/burdens/composite/coding/final_freeze/",
                         cohort,"_x_mutation_burden_nonoverlap.txt"),
                        sep='\t',quote=F,row.names=F)
-    write.table(burden.dt,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/coding/final_freeze/",
+    write.table(burden.dt,paste0("TCGA_phase/snv_associations/burdens/composite/coding/final_freeze/",
                                cohort,"_monosomy_mutation_burden_nonoverlap.txt"),
                               sep='\t',quote=F,row.names=F)
   }else{
-    dir.create("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/coding/final_freeze")
-    write.table(disomy.dt,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+    dir.create("TCGA_phase/snv_associations/burdens/composite/coding/final_freeze")
+    write.table(disomy.dt,paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                                  cohort,"_disomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
-    write.table(x.burden,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+    write.table(x.burden,paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                                 cohort,"_x_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
-    write.table(burden.dt,paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+    write.table(burden.dt,paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                                  cohort,"_monosomy_mutation_burden_nonoverlap.txt"),
                 sep='\t',quote=F,row.names=F)
   }

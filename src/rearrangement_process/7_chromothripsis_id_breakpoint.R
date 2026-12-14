@@ -24,7 +24,7 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
   return(overlap_df)
 }
 
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 x.bound<-chr.arms$right[chr.arms$label%in%c("chrXp")]
 
 cohort.list<-c("ACC",
@@ -142,9 +142,9 @@ ggplot(complex.plot, aes(fill=complex_category,
   ylab('Proportion of tumors')+
   xlab('Cohort')+
   coord_flip()
-ggsave("X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_rescue_withstrand_stricter_november.pdf",width=3.770833,
+ggsave("X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_rescue_withstrand_stricter_november.pdf",width=3.770833,
        height=2.677083)
-ggsave("X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_rescue_withstrand_stricter_november.png",width=3.770833,
+ggsave("X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_rescue_withstrand_stricter_november.png",width=3.770833,
        height=2.677083)
 
 ## remove patients with Xi loss and phase the breakpoints with copy 
@@ -349,9 +349,9 @@ ggplot(complex.plot, aes(fill=complex_category,
   ylab('Proportion of tumors')+
   xlab('Cohort')+
   coord_flip()
-ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november.pdf",width=3.770833,
+ggsave("TCGA_phase/X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november.pdf",width=3.770833,
        height=2.677083)
-ggsave("/czlab/mleventh/TCGA_phase/X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november.png",width=3.770833,
+ggsave("TCGA_phase/X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november.png",width=3.770833,
        height=2.677083)
 
 ## filter out the TCGA bans
@@ -422,7 +422,7 @@ ggplot(complex.plot, aes(fill=complex_category,
   ylab('Proportion of tumors')+
   xlab('Cohort')+
   coord_flip()
-ggsave("X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november_filtered.pdf",width=3.770833,
+ggsave("X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november_filtered.pdf",width=3.770833,
        height=2.677083)
-ggsave("X_chrom_deseq/prop_complex_events_malefemale_review_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november_filtered.png",width=3.770833,
+ggsave("X_chrom_deseq/prop_complex_events_malefemale_withmet_bp_CN_xi_del_rescue_withstrand_stricter_november_filtered.png",width=3.770833,
        height=2.677083)

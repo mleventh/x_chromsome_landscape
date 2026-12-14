@@ -25,7 +25,7 @@ pack_intervals <- function(df, padding = 10) {
   return(df)
 }
 
-gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
+gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
 
 colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 gencode$gene_name<-gsub(
@@ -36,7 +36,7 @@ gencode$gene_name<-gsub(
 
 gencode.exon<-gencode[gencode$chr%in%c("chrX"),]
 
-escapees<-fread("/czdata/mleventh/X_escapee_dir/X_escape_genes_and_regions.txt")
+escapees<-fread("X_escapee_dir/X_escape_genes_and_regions.txt")
 escape<-escapees[escapees$`Reported XCI status`%in%c("Escape"),]
 
 gencode.synonyms<-fread("ref/gencode_gene_synonyms.txt")
@@ -48,14 +48,14 @@ escape<-merge(escape,gencode.syn.escape,by.x=c("Gene name"),
 
 escape$`Gene name`[!is.na(escape$`Gene name.y`)]<-escape$`Gene name.y`[!is.na(escape$`Gene name.y`)]
 
-neo.escape<-fread("/czlab/taiqi/refine_pipline/gene_specific_comparison_summary.csv")
+neo.escape<-fread("refine_pipline/gene_specific_comparison_summary.csv")
 
 neo.escape<-neo.escape[!neo.escape$gene%in%escape$`Gene name`]
 
 neo.escape.coord<-merge(neo.escape,gencode.exon[gencode.exon$V3%in%c("gene"),
                                                 c("chr","start","end","gene_name")],
                         by.x=c("gene"),by.y=c("gene_name"))
-cytobands<-fread("/czdata/References/GRCh38/gBands.hg38.head.txt")
+cytobands<-fread("GRCh38/gBands.hg38.head.txt")
 cytobands.sub<-cytobands[cytobands$chr%in%c("chrX")]
 cytobands.sub$start_mb<-cytobands.sub$start/1e6
 cytobands.sub$end_mb<-cytobands.sub$end/1e6
@@ -72,11 +72,11 @@ copy.escape.copy$end<-copy.escape.copy$end/1e6
 copy.pack<-pack_intervals(copy.escape.copy)
 ## write custom track for UCSC
 write.table(neo.escape.coord[,c("chr","start","end","gene")],
-            "/czdata/mleventh/X_escapee_dir/neo_tracks.txt",
+            "X_escapee_dir/neo_tracks.txt",
             sep="\t",quote=F,row.names=F)
 
 write.table(copy.escape[,c("chr","start","end","cohort")],
-            "/czdata/mleventh/X_escapee_dir/cohort_tracks.txt",
+            "X_escapee_dir/cohort_tracks.txt",
             sep="\t",quote=F,row.names=F)
 
 neo.escape.copy<-neo.escape.coord
@@ -325,13 +325,13 @@ dat.mat.order<-dat.mat[,order(-unlist(order.sums))]
 
 included.rows<-rownames(dat.mat.order[rowSums(dat.mat.order[,colnames(dat.mat.order)%in%names(order.sums)[order.sums>1]])>0,])
 
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
 #     width=6.6183,height=2.0693)
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_longer_background.pdf",
 #     width=6.6183,height=2.0693)
-pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive_penetrant.pdf",
+pdf("TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive_penetrant.pdf",
     width=7.145833,height=2.010417)
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
 #     width=4.593750,height=2.947917)
 p1<-Heatmap(dat.mat.order[rownames(dat.mat.order)%in%included.rows,
                           colnames(dat.mat.order)%in%names(order.sums)[order.sums>1]],
@@ -368,9 +368,9 @@ dev.off()
 included.rows<-rownames(dat.mat.order[rowSums(dat.mat.order[,colnames(
   dat.mat.order)%in%names(order.sums)[order.sums==1]])>0,])
 
-pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive_one_off.pdf",
+pdf("TCGA_phase/X_chrom_deseq/plots/november_freeze/perc_recur_biall_heat_escape_cand_longer_background_naive_one_off.pdf",
     width=7.145833,height=1.708333)
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/perc_recur_biall_heat_escape_cand_pur_deg_long.pdf",
 #     width=4.593750,height=2.947917)
 p1<-Heatmap(dat.mat.order[rownames(dat.mat.order)%in%included.rows,
                           colnames(dat.mat.order)%in%names(order.sums[order.sums==1])],
@@ -417,9 +417,9 @@ mat.order<-m3[prot.comb.size>=2]
 
 mat.order.sums<-rowSums(mat.order)
 
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
 #     width=3.260417,height=4.239583)
-# pdf("/czlab/mleventh/TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
+# pdf("TCGA_phase/X_chrom_deseq/plots/escapee_rearrange_set_revise_rt_nov_update.pdf",
 #     width=3.572917,height=3.364583)
 UpSet(mat.order,
       comb_order = order(-prot.comb.size[prot.comb.size>=2]
@@ -470,10 +470,10 @@ btk.list<-data.table()
 for(chrt in cohort.list){
   print(chrt)
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xi/review/recover/november_freeze/",
+                        "/gistic/gistic_outs/Xi/november_freeze/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))){
     amp.genes<-fread(paste0("TCGA_phase/",chrt,
-                            "/gistic/gistic_outs/Xi/review/recover/november_freeze/",
+                            "/gistic/gistic_outs/Xi/november_freeze/",
                             chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.amp_genes.conf_75.txt"))
     
     colnames(amp.genes)<-unlist(amp.genes[1,])
@@ -494,10 +494,10 @@ cohort.list<-unique(gsub(" ","",copy.escape$cohort[copy.escape$gene%in%c("STAG2"
 for(chrt in cohort.list){
   print(chrt)
   if(file.exists(paste0("TCGA_phase/",chrt,
-                        "/gistic/gistic_outs/Xi/review/recover/november_freeze/",
+                        "/gistic/gistic_outs/Xi/november_freeze/",
                         chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))){
     amp.genes<-fread(paste0("TCGA_phase/",chrt,
-                            "/gistic/gistic_outs/Xi/review/recover/november_freeze/",
+                            "/gistic/gistic_outs/Xi/november_freeze/",
                             chrt,".broad.ta_05.td_1.brlen_0.5.conf_75.del_genes.conf_75.txt"))
     
     colnames(amp.genes)<-unlist(amp.genes[1,])

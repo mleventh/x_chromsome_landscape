@@ -60,7 +60,7 @@ option_list <- parse_args(OptionParser(
 
 cohort<-option_list$cohort
 
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 
 cohort.list<-c("ACC",
                  "BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",

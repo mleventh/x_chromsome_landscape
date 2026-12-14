@@ -25,7 +25,7 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
 
 ## try again, but calculate just Xa and Xi per chromosome mutation rates
 ## size of chrX in hg38
-chr.sizes<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.sizes<-fread("GRCh38/ChrArms.txt")
 
 auto.lens<-chr.sizes[grepl("q",chr.sizes$label)&
                        !grepl("X|Y",chr.sizes$label),]
@@ -35,9 +35,9 @@ genome.size<-156040895/1e6
 full.genome<-3099734149/1e6
 
 ## replace with arm-level measure
-assignment.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_review_purity_mets.txt")
+assignment.table<-fread("TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_purity_mets.txt")
 # 
-# gencode.exon<-fread("/czdata/mleventh/ref/exon_bounds.tsv.gz")
+# gencode.exon<-fread("ref/exon_bounds.tsv.gz")
 
 cohort.list<-c("ACC","BLCA","LGG","BRCA",
                "CESC","CHOL","CRC","ESCA","GBM",
@@ -52,19 +52,19 @@ disomy.burden<-data.table()
 monosomy.burden<-data.table()
 x.burden<-data.table()
 
-filtered.files<-fread("/czdata/mleventh/CGC_ref/TCGA_WGS_sample_decisions.tsv")
+filtered.files<-fread("CGC_ref/TCGA_WGS_sample_decisions.tsv")
 filtered.files.keep<-filtered.files[filtered.files$`Decision 1`%in%c("keep")]
 
-december.filt<-fread("/czdata/mleventh/CGC_ref/TCGA_december_filter_tumors.txt")
+december.filt<-fread("CGC_ref/TCGA_december_filter_tumors.txt")
 
 filtered.files.keep<-filtered.files.keep[!filtered.files.keep$tumor_sample_id%in%december.filt$participant_id,]
 
 for(cohort in cohort.list){
-  tmp.disomy<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+  tmp.disomy<-fread(paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                            cohort,"_disomy_mutation_burden_nonoverlap.txt"))
-  tmp.x<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+  tmp.x<-fread(paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                       cohort,"_x_mutation_burden_nonoverlap.txt"))
-  tmp.monosomy<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/final_freeze/",
+  tmp.monosomy<-fread(paste0("TCGA_phase/snv_associations/burdens/composite/final_freeze/",
                              cohort,"_monosomy_mutation_burden_nonoverlap.txt"))
   
   disomy.burden<-rbind(tmp.disomy[tmp.disomy$Tumor_Sample_Barcode%in%
@@ -78,24 +78,24 @@ for(cohort in cohort.list){
 }
 
 x.mut.burden<-rbind(x.burden,monosomy.burden,disomy.burden)
-#mut.burden8<-fread("/czlab/mleventh/TCGA_phase/snv_associations/8_chrom_mutation_burden_genome.txt")
+#mut.burden8<-fread("TCGA_phase/snv_associations/8_chrom_mutation_burden_genome.txt")
 
 arm.dist<-data.table()
 for(cohort in cohort.list){
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("TCGA_phase/",cohort,
+                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("TCGA_phase/",cohort,
+                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -178,9 +178,9 @@ ggplot(xa.mut.plot[xa.mut.plot$group%in%
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Cohort')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_nodup_sex_bycohort.pdf",
+ggsave("TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_nodup_sex_bycohort.pdf",
        width=dev.size()[1],height=dev.size()[2])
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_nodup_sex_bycohort.png",
+ggsave("TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_nodup_sex_bycohort.png",
        width=dev.size()[1],height=dev.size()[2])
 
 ggplot(xa.mut.plot[xa.mut.plot$group%in%
@@ -207,9 +207,9 @@ ggplot(xa.mut.plot[xa.mut.plot$group%in%
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Cohort')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/X_mutation_burden_by_cohort_vs_auto_del_nodup_sex_combined.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/X_mutation_burden_by_cohort_vs_auto_del_nodup_sex_combined.pdf",
        width=3.4204,height=1.8888)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/X_mutation_burden_by_cohort_vs_auto_del_nodup_sex_combined.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/X_mutation_burden_by_cohort_vs_auto_del_nodup_sex_combined.png",
        width=3.4204,height=1.8888)
 
 intersec.samp<-intersect(xa.mut.plot$Tumor_Sample_Barcode[xa.mut.plot$group%in%
@@ -270,10 +270,10 @@ for(chrt in unique(x.auto.merge$cohort.x)){
   regression.res<-rbind(regression.res,tmp.res)
 }
 
-write.table(regression.res,"/czlab/mleventh/TCGA_phase/snv_associations/X_auto_pred_update.txt",
+write.table(regression.res,"TCGA_phase/snv_associations/X_auto_pred_update.txt",
             sep='\t',quote=F,row.names=F)
 
-write.table(reg.res.out,"/czlab/mleventh/TCGA_phase/snv_associations/X_auto_pred_overall_update.txt",
+write.table(reg.res.out,"TCGA_phase/snv_associations/X_auto_pred_overall_update.txt",
             sep='\t',quote=F,row.names=F)
 
 ggplot(x.auto.merge,aes(x=V1.x,y=V1.y))+geom_point()+
@@ -290,9 +290,9 @@ ggplot(x.auto.merge,aes(x=V1.x,y=V1.y))+geom_point()+
   xlab('Autosomal mutation rate')+
   ggpubr::stat_cor(aes(label = after_stat(rr.label)),
                    label.x.npc = 0.01, label.y.npc = 0.99)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/regression_all_cohort_nonoverlap.pdf",
+ggsave("TCGA_phase/snv_associations/plots/regression_all_cohort_nonoverlap.pdf",
        width=3.718750,height=2.020833)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/regression_all_cohort_nonoverlap.png",
+ggsave("TCGA_phase/snv_associations/plots/regression_all_cohort_nonoverlap.png",
        width=3.718750,height=2.020833)
 
 xa.mut.plot<-x.mut.xi.status[x.mut.xi.status$Tumor_Sample_Barcode%in%
@@ -390,9 +390,9 @@ ggplot(total.x.auto,aes(x=V1.x,y=V1.y,
                    size=2)+
   ggpubr::stat_regline_equation(label.x.npc = 0.2,label.y.npc = 0.98,size=2
   )
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/recover/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_update.pdf",
        width=3.95,height=2.4375)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/recover/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_update.png",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_update.png",
        width=3.95,height=2.4375)
 
 ## plot and show regression of all female X, intact Xi vs the Xa and non-intact Xi, split male and female
@@ -461,9 +461,9 @@ ggplot(total.x.auto,aes(x=V1.x,y=V1.y,
                       values = c("black","grey","#1f77b4","#ff7f0e","#d62728"))+
   xlim(c(0,30))+
   ylim(c(0,30))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_male_female_split_recover_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_male_female_split_recover_update.pdf",
        width=3.95,height=3.95)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_male_female_split_recover_update.png",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_nonhyper_nonverlap_disomy_male_female_split_recover_update.png",
        width=3.95,height=3.95)
 
 ## split each group
@@ -493,9 +493,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("male")],
                       values = c("black","#ff7f0e"))+
   xlim(c(0,25))+
   ylim(c(0,25))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_maleonly_malefix.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_maleonly_malefix.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_maleonly_malefix.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_maleonly_malefix.png",
        width=2.354167,height=1.218750)
 
 ggplot(total.x.auto[total.x.auto$x_status%in%c("Xi loss female")],
@@ -524,9 +524,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("Xi loss female")],
                       values = c("black","#d62728"))+
   xlim(c(0,25))+
   ylim(c(0,25))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_loss.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_loss.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_loss.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_loss.png",
        width=2.354167,height=1.218750)
 
 ggplot(total.x.auto[total.x.auto$x_status%in%c("Intact Xi female")],
@@ -554,9 +554,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("Intact Xi female")],
                       values = c("black","#1f77b4"))+
   xlim(c(0,25))+
   ylim(c(0,25))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_xintact.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_xintact.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_xintact.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/nonhyper_femaleonly_xintact.png",
        width=2.354167,height=1.218750)
 
 ## repeat but with the hypermuts
@@ -626,9 +626,9 @@ ggplot(total.x.auto,aes(x=V1.x,y=V1.y,
                       values = c("black","grey","#1f77b4","#ff7f0e","#d62728"))+
   xlim(c(0,350))+
   ylim(c(0,500))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_hyper_nonverlap_disomy_male_female_split_recover_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_hyper_nonverlap_disomy_male_female_split_recover_update.pdf",
        width=3.95,height=3.95)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_hyper_nonverlap_disomy_male_female_split_recover_update.png",
+ggsave("TCGA_phase/snv_associations/plots/x_auto_regression_all_grouped_hyper_nonverlap_disomy_male_female_split_recover_update.png",
        width=3.95,height=3.95)
 
 ggplot(total.x.auto[total.x.auto$x_status%in%c("male")],
@@ -657,9 +657,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("male")],
                       values = c("black","#ff7f0e"))+
   xlim(c(0,350))+
   ylim(c(0,350))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_maleonly_malefix.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_maleonly_malefix.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_maleonly_malefix.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_maleonly_malefix.png",
        width=2.354167,height=1.218750)
 
 ggplot(total.x.auto[total.x.auto$x_status%in%c("Xi loss female")],
@@ -688,9 +688,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("Xi loss female")],
                       values = c("black","#d62728"))+
   xlim(c(0,100))+
   ylim(c(0,100))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_loss.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_loss.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_loss.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_loss.png",
        width=2.354167,height=1.218750)
 
 ggplot(total.x.auto[total.x.auto$x_status%in%c("female")],
@@ -718,9 +718,9 @@ ggplot(total.x.auto[total.x.auto$x_status%in%c("female")],
                       values = c("black","#1f77b4"))+
   xlim(c(0,500))+
   ylim(c(0,500))
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_xintact.pdf",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_xintact.pdf",
        width=2.354167,height=1.218750)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_xintact.png",
+ggsave("TCGA_phase/snv_associations/plots/november_freeze/hyper_femaleonly_xintact.png",
        width=2.354167,height=1.218750)
 
 regi.overall<-lm(xi.auto.merge$V1.y~xi.auto.merge$V1.x)
@@ -876,9 +876,9 @@ ggplot(xi.mut.rate.plot[xi.mut.rate.plot$group_label%in%
   scale_y_continuous(guide = guide_axis(check.overlap = TRUE))+
   ylab('mutations per megabase')+
   xlab('Cohort')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_fixval_disomy_bottles_recover_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_fixval_disomy_bottles_recover_update.pdf",
        width=3.645833,height=2.1454)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_fixval_disomy_bottles_recover_update.png",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_fixval_disomy_bottles_recover_update.png",
        width=3.645833,height=2.1454)
 
 ## if X mutation rate is comparable to the autosomal monosomies
@@ -944,9 +944,9 @@ xi.mut.rate.mono<-rbind(xi.mut.rate.plot,xi.m)
 #   #scale_y_continuous(trans="log10")+
 #   ylab('mutations per megabase')+
 #   xlab('Cohort')
-# ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_monofix_bottle.pdf",
+# ggsave("TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_monofix_bottle.pdf",
 #        width=15,height=15)
-# ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_monofix_bottle.png",
+# ggsave("TCGA_phase/snv_associations/plots/Xa_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_monofix_bottle.png",
 #        width=15,height=15)
 
 
@@ -984,9 +984,9 @@ ggplot(xi.mut.rate.mono[xi.mut.rate.mono$group%in%
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Cohort')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.pdf",
        width=dev.size()[1],height=dev.size()[2])
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.png",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_by_cohort_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.png",
        width=dev.size()[1],height=dev.size()[2])
 
 ## plot all together
@@ -1018,9 +1018,9 @@ ggplot(xi.mut.rate.mono[xi.mut.rate.mono$group%in%
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Cohort')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_together_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.pdf",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_together_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.pdf",
        width=3.8907,height=2.9779)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/Xi_mutation_burden_together_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.png",
+ggsave("TCGA_phase/snv_associations/plots/Xi_mutation_burden_together_vs_auto_del_x_only_monosomy_fixval_diploid_bottles_recover_update.png",
        width=3.8907,height=2.9779)
 
 ## plot predicted values and observed values in same plot
@@ -1084,9 +1084,9 @@ ggplot(combined.plot, aes(
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Chromosome')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/combined_burdens_malefix.pdf",
+ggsave("TCGA_phase/snv_associations/plots/combined_burdens_malefix.pdf",
        width=3.7502,height=2.7312)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/combined_burdens_malefix.png",
+ggsave("TCGA_phase/snv_associations/plots/combined_burdens_malefix.png",
        width=3.7502,height=2.7312)
 
 ## make as separate plots for male and female
@@ -1115,9 +1115,9 @@ ggplot(disomy.observe, aes(
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Chromosome')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/sep_burden_femaleX.pdf",
+ggsave("TCGA_phase/snv_associations/plots/sep_burden_femaleX.pdf",
        width=1.24032,height=2.7312)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/sep_burden_femaleX.png",
+ggsave("TCGA_phase/snv_associations/plots/sep_burden_femaleX.png",
        width=1.24032,height=2.7312)
 
 ## also remove the predictions altogether and just have the empirically observed Xa and Xi
@@ -1157,9 +1157,9 @@ ggplot(combined.plot, aes(
   #scale_y_continuous(trans="log10")+
   ylab('mutations per megabase')+
   xlab('Chromosome')
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/sep_burden_Xa.pdf",
+ggsave("TCGA_phase/snv_associations/plots/sep_burden_Xa.pdf",
        width=1.86048,height=2.7312)
-ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/sep_burden_Xa.png",
+ggsave("TCGA_phase/snv_associations/plots/sep_burden_Xa.png",
        width=1.86048,height=2.7312)
 
 intersec.pats<-intersect(xi.mut.rate.mono$Tumor_Sample_Barcode[

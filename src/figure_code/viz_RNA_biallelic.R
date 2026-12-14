@@ -25,18 +25,18 @@ determine_anchor_overlap <- function(rep1_anchor, rep2_anchor, max_gap = -1L) {
 }
 
 # complex.dtold<-fread(
-#   "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/tumors_with_complex_events_withmet.txt")
+#   "TCGA_phase/X_chrom_deseq/tumors_with_complex_events_withmet.txt")
 
-escapees<-fread("/czdata/mleventh/X_escapee_dir/X_escape_genes_and_regions.txt")
+escapees<-fread("X_escapee_dir/X_escape_genes_and_regions.txt")
 escape<-escapees[escapees$`Reported XCI status`%in%c("Escape"),]
 
 gencode.synonyms<-fread("ref/gencode_gene_synonyms.txt")
 
 gencode.syn.escape<-gencode.synonyms[gencode.synonyms$`Gene Synonym`%in%escape$`Gene name`]
 
-more.escapees<-fread("/czlab/taiqi/refine_pipline/gene_specific_comparison_summary.csv")
+more.escapees<-fread("refine_pipline/gene_specific_comparison_summary.csv")
 
-gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
+gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
 
 colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 gencode$gene_name<-gsub(
@@ -59,38 +59,38 @@ cohort.list<-c("ACC","BLCA","LGG","BRCA","CESC","CHOL","CRC","ESCA","GBM",
                "STAD","THYM","THCA","UCS","UCEC","UVM")
 anno.seg<-data.table()
 
-# cand.files<-dir("/czlab/taiqi/classify_sensitivity_update/",
+# cand.files<-dir("classify_sensitivity_update/",
 #                 pattern="0.9_control_11_newbp_update_gene_level_addsamples")
 
-cand.files<-dir("/czlab/taiqi/refine_pipline/",
+cand.files<-dir("refine_pipline/",
                 pattern="_0.9_cf_corr_filter_all_potential_escape.csv")
 for(cohort in cohort.list){
-  # if(file.exists(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/comprehensive_background/",
+  # if(file.exists(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/comprehensive_background/",
   #                       cohort,"_biallelic_complex_seg_annotated_comprehensive_test.txt"))){
-  #   tmp.seg<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/comprehensive_background/",
+  #   tmp.seg<-fread(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/comprehensive_background/",
   #                         cohort,"_biallelic_complex_seg_annotated_comprehensive_test.txt"))
   #   
   #   tmp.seg$cohort<-cohort
   #   anno.seg<-rbind(anno.seg,tmp.seg,fill=TRUE)
   #   
   #   # footprint.bps<-fread(paste0(
-  #   #   "/czdata/mleventh/TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
+  #   #   "TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
   #   #   cohort,"_footprints.txt"))
   #   # footprint.bps$cohort<-cohort
   #   # footprints<-rbind(footprints,footprint.bps)
   #   
   # }
   
-  # if(file.exists(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_sample/",
+  # if(file.exists(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_sample/",
   #                       cohort,"_escapees_by_sample.txt"))){
-  #   tmp.seg<-fread(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_sample/",
+  #   tmp.seg<-fread(paste0("TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_sample/",
   #                         cohort,"_escapees_by_sample.txt"))
   #   
   #   tmp.seg$cohort<-cohort
   #   anno.seg<-rbind(anno.seg,tmp.seg,fill=TRUE)
   #   
   #   # footprint.bps<-fread(paste0(
-  #   #   "/czdata/mleventh/TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
+  #   #   "TCGA_phase/SV_full_filter/Merged_SV_tsv/footprint_anno/",
   #   #   cohort,"_footprints.txt"))
   #   # footprint.bps$cohort<-cohort
   #   # footprints<-rbind(footprints,footprint.bps)
@@ -99,16 +99,16 @@ for(cohort in cohort.list){
   
   
   # in.cand<-fread(paste0(
-  #   "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/biallelic_dist_test/gene_escapees_by_cohort/",
+  #   "TCGA_phase/X_chrom_deseq/biallelic_dist_test/gene_escapees_by_cohort/",
   #   cohort,"_escapees_by_cohort.txt"))
   
-  # if(file.exists(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
+  # if(file.exists(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
   #                       "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))){
-  #   in.cand<-fread(paste0("/czlab/taiqi/classify_sensitivity_update/corr1cnbp/",cohort,
+  #   in.cand<-fread(paste0("classify_sensitivity_update/corr1cnbp/",cohort,
   #                         "_0.9_control_11_newbp_update_gene_level_addsamples_corr1cnbp.csv"))
-  if(file.exists(paste0("/czlab/taiqi/refine_pipline/",cohort,
+  if(file.exists(paste0("refine_pipline/",cohort,
                         "_0.9_cf_corr_filter_all_potential_escape.csv"))){
-    in.cand<-fread(paste0("/czlab/taiqi/refine_pipline/",cohort,
+    in.cand<-fread(paste0("refine_pipline/",cohort,
                           "_0.9_cf_corr_filter_all_potential_escape.csv"))
     in.cand$cohort<-cohort
     
@@ -168,29 +168,29 @@ for(id in unique(biallelic.id)){
   
   if(!prev.cohort%in%c(cohort)){
     
-    direc.rna<-glue("/czlab/mleventh/TCGA_phase/{cohort}/ASE/")
+    direc.rna<-glue("TCGA_phase/{cohort}/ASE/")
     
-    direc.phase<-paste0("/czlab/mleventh/TCGA_phase/",
+    direc.phase<-paste0("TCGA_phase/",
                         cohort,"/AD_corrected_read_counts/refilter/")
     
     if(!cohort%in%c("LGG")){
       phase_file<-glue(
-        '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz')
+        'TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz')
     }else{
       phase_file<-glue(
-        '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/eagle_outs/{cohort}_X.vcf.gz')
+        'TCGA_phase/{cohort}/allelic_counts/eagle_outs/{cohort}_X.vcf.gz')
     }
     
   }
 
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/RNA_correct_phase/RNA_AF/review/recover/",id,
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/RNA_correct_phase/RNA_AF/",id,
                         "_RNA_rephase.txt"))){
-    phased.dat<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                             "/RNA_correct_phase/RNA_AF/review/recover/",id,
+    phased.dat<-fread(paste0("TCGA_phase/",cohort,
+                             "/RNA_correct_phase/RNA_AF/",id,
                              "_RNA_rephase.txt"))
     
-    #phased.dat<-fread("/czlab/taiqi/refilter_1CNp/OV_TCGA-25-2397-01A_RNA_snps_refilter_uptodate_0728.csv")
+    #phased.dat<-fread("refilter_1CNp/OV_TCGA-25-2397-01A_RNA_snps_refilter_uptodate_0728.csv")
     phased.dat$B<-phased.dat$inactive_x
     phased.dat$A<-1-phased.dat$inactive_x
     phased.dat$CONTIG<-phased.dat$contig
@@ -249,9 +249,9 @@ for(id in unique(biallelic.id)){
       phase<-fread(phase_file,skip=33,select =namelist)
     }else if(!id%in%colnames(header)&
              file.exists(glue(
-               '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/refilter/recover/eagle_out/{cohort}_X.vcf.gz'))){
+               'TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz'))){
       phase<-fread(glue(
-        '/czdata/mleventh/TCGA_phase/{cohort}/allelic_counts/refilter/recover/eagle_out/{cohort}_X.vcf.gz'),
+        'TCGA_phase/{cohort}/allelic_counts/refilter/eagle_out/{cohort}_X.vcf.gz'),
         skip=33,select=namelist)
       
       if(!id%in%colnames(phase)){
@@ -261,22 +261,22 @@ for(id in unique(biallelic.id)){
       next
     }
     
-    if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",cohort,"/allelic_counts/refilter/",
+    if(file.exists(paste0("TCGA_phase/",cohort,"/allelic_counts/refilter/",
                           id,"_AllelicReadCounts_1kGP.tsv.gz"))){
       allelic.counts<-fread(
-        paste0("/czdata/mleventh/TCGA_phase/",cohort,"/allelic_counts/refilter/",
+        paste0("TCGA_phase/",cohort,"/allelic_counts/refilter/",
                id,"_AllelicReadCounts_1kGP.tsv.gz"))
-    }else if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",cohort,
+    }else if(file.exists(paste0("TCGA_phase/",cohort,
                                 "/allelic_counts/refilter/",
                                 id,".AllelicReadCounts_1kGP.tsv.gz"))){
       allelic.counts<-fread(
-        paste0("/czdata/mleventh/TCGA_phase/",cohort,"/allelic_counts/refilter/",
+        paste0("TCGA_phase/",cohort,"/allelic_counts/refilter/",
                id,".AllelicReadCounts_1kGP.tsv.gz"))
-    }else if(file.exists(paste0("/czdata/mleventh/TCGA_phase/",cohort,
-                                "/allelic_counts/refilter/recover/",
+    }else if(file.exists(paste0("TCGA_phase/",cohort,
+                                "/allelic_counts/refilter/",
                                 id,"_AllelicReadCounts_1kGP.tsv.gz"))){
       allelic.counts<-fread(
-        paste0("/czdata/mleventh/TCGA_phase/",cohort,"/allelic_counts/refilter/recover/",
+        paste0("TCGA_phase/",cohort,"/allelic_counts/refilter/",
                id,"_AllelicReadCounts_1kGP.tsv.gz"))
     }else{
       next
@@ -390,7 +390,7 @@ for(id in unique(biallelic.id)){
   }
 
   
-  cytobands<-fread("/czdata/References/GRCh38/gBands.hg38.head.txt")
+  cytobands<-fread("GRCh38/gBands.hg38.head.txt")
   cytobands.sub<-cytobands[cytobands$chr%in%c("chrX")]
   cytobands.sub$start_mb<-cytobands.sub$start/1e6
   cytobands.sub$end_mb<-cytobands.sub$end/1e6
@@ -404,16 +404,16 @@ for(id in unique(biallelic.id)){
   if(!prev.cohort%in%c(cohort)){
     if(cohort%in%c("OV_inocras","UCEC","UCS","CESC","OV")){
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
+        "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
     }else{
       # seg.assign<-fread(glue(
-      #   "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
+      #   "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
       if(file.exists(glue(
-        "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
+        "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
         
         
         seg.assign<-fread(glue(
-          "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+          "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
       }else{
         next
       }
@@ -422,7 +422,7 @@ for(id in unique(biallelic.id)){
   cn.seg.x<-seg.assign[seg.assign$Chromosome%in%c("X","chrX")&
                          seg.assign$sample_id%in%c(id),]
   
-  bkpt.format<-fread('/czlab/mleventh/TCGA_phase/X_chrom_deseq/TCGA_breakpoints/august_update/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt')
+  bkpt.format<-fread('TCGA_phase/X_chrom_deseq/TCGA_breakpoints/august_update/TCGA_CN_verified_breakpoints_rescue_stricter_bp_strandinfo.txt')
   #interest.sample<-c("TCGA-2G-AAF0-01A")
   
   bkpt.interest<-bkpt.format[bkpt.format$sample_id%in%c(id),]
@@ -435,18 +435,18 @@ for(id in unique(biallelic.id)){
                             "pos_rearrange","breakpoint_type","breakpoint_phase")]
   x.breaks<-x.breaks[order(x.breaks$pos)]
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/RNA_correct_phase/DNA_CN/review/recover/",id,
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/RNA_correct_phase/DNA_CN/",id,
                         "_RNA_phase.txt"))){
-    phased.dat<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                             "/RNA_correct_phase/DNA_CN/review/recover/",id,
+    phased.dat<-fread(paste0("TCGA_phase/",cohort,
+                             "/RNA_correct_phase/DNA_CN/",id,
                              "_RNA_phase.txt"))
     phased.dat$CONTIG<-phased.dat$chr
     phased.dat$START<-phased.dat$start
     phased.dat$END<-phased.dat$end
   }else{
     phased.dat<-fread(paste0(
-      "/czlab/mleventh/TCGA_phase/",cohort,
+      "TCGA_phase/",cohort,
       "/AD_corrected_read_counts/refilter/",id,
       "_AD_corrected_read_counts.txt"))
   }
@@ -510,7 +510,7 @@ for(id in unique(biallelic.id)){
   #   next
   # }
   
-  cytobands<-fread("/czdata/References/GRCh38/gBands.hg38.head.txt")
+  cytobands<-fread("GRCh38/gBands.hg38.head.txt")
   cytobands.sub<-cytobands[cytobands$chr%in%c("chrX")]
   cytobands.sub$start_mb<-cytobands.sub$start/1e6
   cytobands.sub$end_mb<-cytobands.sub$end/1e6
@@ -832,24 +832,24 @@ for(id in unique(biallelic.id)){
   # (p5/p3) + plot_layout(heights = c(1.5,0.05))
   
   
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic.pdf"),width=1.9966,height=2.7491)
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic.png"),width=1.9966,height=2.7491)
   
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic_wide.pdf"),width=2.7104,height=1.3049)
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic_wide.png"),width=2.7104,height=1.3049)
   
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic_wide.pdf"),width=3.395833,height=2.833333)
-  # ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  # ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
   #               id,"_RNA_biallelic_wide.png"),width=3.395833,height=2.833333)
   
-  ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
                 id,"_RNA_biallelic_wide_solvex_patch.pdf"),width=3.395833,height=2.833333)
-  ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
                 id,"_RNA_biallelic_wide_solvex_patch.png"),width=3.395833,height=2.833333)
  
   # (p5/p3) + plot_layout(heights = c(1.5,0.05))
@@ -903,9 +903,9 @@ for(id in unique(biallelic.id)){
   (p1/p6/p3) + plot_layout(heights = c(2,1,0.1))& 
     theme(plot.margin = unit(c(1, 1, 1, 1), "pt"))
   
-  ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
                 id,"_DNA_RNA_biallelic.pdf"),width=2.7104,height=1.3049)
-  ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/chromothripsis_review/RNA/bygene/cz_reviz/",
+  ggsave(paste0("TCGA_phase/X_chrom_deseq/chromothripsis/RNA/bygene/cz_reviz/",
                 id,"_RNA_biallelic.png"),width=2.7104,height=1.3049)
   
 }

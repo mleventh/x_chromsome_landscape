@@ -49,7 +49,7 @@ for(cohort in c(cohort)){
   print(cohort)
   
   ##purity and ploidy metadata file
-  ov.pur.ploid<-fread(glue("{cohort}_review.tsv"))
+  ov.pur.ploid<-fread(glue("{cohort}.tsv"))
   
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
@@ -67,7 +67,7 @@ for(cohort in c(cohort)){
   files<-dir(direc,pattern="*.txt")
   
   ##directory for segfiles
-  seg.direc<-glue("/czdata/mleventh/TCGA_phase/{cohort.seg}/segfiles/")
+  seg.direc<-glue("TCGA_phase/{cohort.seg}/segfiles/")
   segfiles<-dir(seg.direc,pattern="*.tsv")
   filenames<-gsub(".tsv","",segfiles)
   

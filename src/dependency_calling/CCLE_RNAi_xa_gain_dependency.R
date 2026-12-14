@@ -82,24 +82,24 @@ arm.dist<-data.table()
 ov.pur.ploid<-data.table()
 for(cohort in cohort.list){
   
-  ov.pur.ploid.tmp<-fread(glue("/czdata/mleventh/TCGA_terra_metadata/{cohort}.tsv"))
+  ov.pur.ploid.tmp<-fread(glue("TCGA_terra_metadata/{cohort}.tsv"))
   ov.pur.ploid.tmp<-ov.pur.ploid.tmp[!duplicated(ov.pur.ploid.tmp$cell_line_name_stripped)]
   ov.pur.ploid<-rbind(ov.pur.ploid,ov.pur.ploid.tmp,fill=TRUE)
   
   
-  if(file.exists(paste0("/czlab/mleventh/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("/czlab/mleventh/",cohort,
-                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("",cohort,
+                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("/czlab/mleventh/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("/czlab/mleventh/",cohort,
-                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("",cohort,
+                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -112,7 +112,7 @@ arm.dist.nocent<-arm.dist[!arm.dist$chr_arm%in%c("13p","14p","15p",
                                                  "21p","22p","PAR1","PAR2"
 ),]
 
-# par.arms<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
+# par.arms<-fread("TCGA_phase/X_chrom_deseq/median_PAR_by_sample_chr_arm_female.txt")
 # par.arms<-merge(par.arms,ov.pur.ploid[,c("tumor_submitter_id","cohort")],
 #                 by.x="sample_id",by.y="tumor_submitter_id")
 # 
@@ -150,7 +150,7 @@ auto.medians.all<-matrixStats::rowMedians(data.matrix(dat.mat.a[,4:(ncol(dat.mat
                                                         dat.mat.b[,4:(ncol(dat.mat.b)-2)]),na.rm=TRUE)
 
 # ov.pur.ploid<-fread(glue(
-#   "/czdata/mleventh/TCGA_terra_metadata/{cohort}_absolute.tsv"))
+#   "TCGA_terra_metadata/{cohort}.tsv"))
 participant.tables<-ov.pur.ploid
 
 sex.rows<-rep("female",nrow(dat.mat.a))
@@ -1154,7 +1154,7 @@ ggsave("CCLE_dat/plots/RNAi_sig_dep_by_cohort_Xa_gain_retest.png",width=5.01,hei
 # ggsave("CCLE_dat/plots/SKCM_enriched_pathways_xa_gain.pdf",width=3.114583,height=1.093750)
 # ggsave("CCLE_dat/plots/SKCM_enriched_pathways_xa_gain.png",width=3.114583,height=1.093750)
 
-# gencode<-fread("/czdata/References/GRCh38/gencode/gencode.v25.annotation.gtf")
+# gencode<-fread("GRCh38/gencode/gencode.v25.annotation.gtf")
 # 
 # colnames(gencode)[c(1,4,5)]<-c("chr","start","end")
 # gencode$gene_name<-gsub(

@@ -44,24 +44,24 @@ all.contexts<-data.table(context=c(t.context,c.context,dnp.contexts,
                                    indel.contexts))
 
 trin.contexts<-data.table(context=t.tri.context,c.tri.context)
-#mut.burden8<-fread("/czlab/mleventh/TCGA_phase/snv_associations/8_chrom_mutation_burden_genome.txt")
+#mut.burden8<-fread("TCGA_phase/snv_associations/8_chrom_mutation_burden_genome.txt")
 
 arm.dist<-data.table()
 for(cohort in cohort.list){
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("TCGA_phase/",cohort,
+                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
     female.arm$cohort<-cohort
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("TCGA_phase/",cohort,
+                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
     male.arm$cohort<-cohort
   }else{
     male.arm<-data.table()
@@ -112,12 +112,12 @@ test.results<-data.table()
 for(cohort in c(cohort.list)){
   print(cohort)
   
-  disomy.samples<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/signatures/",
+  disomy.samples<-fread(paste0("TCGA_phase/snv_associations/burdens/composite/signatures/",
                                cohort,
                                "_disomy_samples_chr_nonoverlap.txt"))
   disomy.samples$dict<-paste0(disomy.samples$sample,";",disomy.samples$chromosome)
   
-  monosomy.samples<-fread(paste0("/czlab/mleventh/TCGA_phase/snv_associations/burdens/recover/composite/signatures/",
+  monosomy.samples<-fread(paste0("TCGA_phase/snv_associations/burdens/composite/signatures/",
                                cohort,
                                "_monosomy_samples_chr_nonoverlap.txt"))
   
@@ -211,14 +211,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ##full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum.pdf",
          width=13.15625,height=2.689343)
   ## fig size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel.png",
          width=3.2071,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel.pdf",
          width=3.2071,height=1.15885)
   
   context.count.x$sub_levels<-factor(context.count.x$sub,
@@ -255,14 +255,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ## full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_x_mut_spectrum.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_x_mut_spectrum.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_x_mut_spectrum.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_x_mut_spectrum.pdf",
          width=13.15625,height=2.689343)
   ## no label
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_x_mut_spectrum_nolabel.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_x_mut_spectrum_nolabel.png",
          width=3.2071,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_x_mut_spectrum_nolabel.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_x_mut_spectrum_nolabel.pdf",
          width=3.2071,height=1.15885)
   
   merge.count<-merge(context.count,context.count.x,by=c("context"),all.x=TRUE)
@@ -336,14 +336,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ##full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_female.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_female.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_female.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_female.pdf",
          width=13.15625,height=2.689343)
   ## fig size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_female.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_female.png",
          width=3.10425,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_female.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_female.pdf",
          width=3.10425,height=1.15885)
   
   ggplot(context.count.x, aes(
@@ -378,14 +378,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ## full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_female.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_female.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_female.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_female.pdf",
          width=13.15625,height=2.689343)
   ## no label
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_female.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_female.png",
          width=3.10425,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_female.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_female.pdf",
          width=3.10425,height=1.15885)
   
   merge.count<-merge(context.count,context.count.x,by=c("context"),all.x=TRUE)
@@ -459,14 +459,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ##full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_male.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_male.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_male.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_male.pdf",
          width=13.15625,height=2.689343)
   ## fig size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_male.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_male.png",
          width=3.10425,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_male.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_auto_mut_spectrum_nolabel_male.pdf",
          width=3.10425,height=1.15885)
   
   ggplot(context.count.x, aes(
@@ -501,14 +501,14 @@ for(cohort in c(cohort.list)){
     ylab('Percent of single base substitutions')+
     xlab('Mutational context')
   ## full size
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_male.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_male.png",
          width=13.15625,height=2.689343)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_male.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_male.pdf",
          width=13.15625,height=2.689343)
   ## no label
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_male.png",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_male.png",
          width=3.10425,height=1.15885)
-  ggsave("/czlab/mleventh/TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_male.pdf",
+  ggsave("TCGA_phase/snv_associations/plots/kich_xa_mut_spectrum_nolabel_male.pdf",
          width=3.10425,height=1.15885)
   
   merge.count<-merge(context.count,context.count.x,by=c("context"),all.x=TRUE)

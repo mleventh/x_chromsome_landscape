@@ -53,7 +53,7 @@ hypergeom_test<-function(x,m,n,k){
 }
 
 assignment.table<-data.table()
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 
 p.bound<-chr.arms$right[chr.arms$label%in%c("chrXp")]
 
@@ -75,17 +75,17 @@ for(cohort in cohort.list){
   print(cohort)
   
   # xi.01.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/Xi_{cohort}_del_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/Xi_{cohort}_del_samples.txt"))
   # xi.12.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/{cohort}_one_two_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/{cohort}_one_two_samples.txt"))
   # xi.11.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/flat_{cohort}_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/flat_{cohort}_samples.txt"))
   # xi.22.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/{cohort}_two_two_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/{cohort}_two_two_samples.txt"))
   # xi.02.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/{cohort}_zero_two_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/{cohort}_zero_two_samples.txt"))
   # xi.13.brca<-fread(glue(
-  #   "/czlab/mleventh/TCGA_phase/{cohort}/CN_summary_dat/{cohort}_one_three_samples.txt"))
+  #   "TCGA_phase/{cohort}/CN_summary_dat/{cohort}_one_three_samples.txt"))
   # 
   # flat.sample<-rbind(xi.01.brca,xi.12.brca,xi.11.brca,xi.22.brca,
   #                    xi.02.brca)
@@ -97,27 +97,27 @@ for(cohort in cohort.list){
   }
   
   if(!file.exists(glue(
-    "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/recover/CN_annotated_segfiles.txt"))){
+    "TCGA_phase/{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))){
     next
   }
   segdat<-fread(glue(
-    "/czlab/mleventh/TCGA_phase/{cohort}/AS_CN_analyze/review/recover/CN_annotated_segfiles.txt"))
+    "TCGA_phase/{cohort}/AS_CN_analyze/CN_annotated_segfiles.txt"))
   
   segdat$Chromosome<-gsub("chr","",segdat$Chromosome)
   total<-length(unique(segdat$sample_id))
   
   if(cohort%in%c("OV_inocras","UCEC","UCS","CESC","OV")){
     seg.assign<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments.txt"))
+      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
   }else{
     # seg.assign<-fread(glue(
-    #   "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
+    #   "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_male.txt"))
     if(file.exists(glue(
-      "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
+      "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))){
       
       
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/review/recover/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
+        "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale_phase.txt"))
     }else{
       next
     }
@@ -129,7 +129,7 @@ for(cohort in cohort.list){
   }
   seg.assign$Chromosome<-gsub("chr","",seg.assign$Chromosome)
   ov.pur.ploid<-fread(glue(
-    "/czdata/mleventh/TCGA_terra_metadata/abs_review/{cohort}_review.tsv"))
+    "TCGA_terra_metadata/{cohort}.tsv"))
   
   if(c("abs2_manual_review_ploidy")%in%colnames(ov.pur.ploid)){
     ov.pur.ploid$abs2_ploidy_WGS<-as.numeric(ov.pur.ploid$abs2_manual_review_ploidy)
@@ -138,18 +138,18 @@ for(cohort in cohort.list){
   
   ov.pur.ploid<-ov.pur.ploid[!duplicated(ov.pur.ploid$tumor_submitter_id)]
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))){
-    female.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                             "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armfemale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))){
+    female.arm<-fread(paste0("TCGA_phase/",cohort,
+                             "/AS_CN_analyze/median_CN_by_sample_chr_armfemale.txt"))
   }else{
     female.arm<-data.table()
   }
   
-  if(file.exists(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                        "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))){
-    male.arm<-fread(paste0("/czlab/mleventh/TCGA_phase/",cohort,
-                           "/AS_CN_analyze/review/recover/median_CN_by_sample_chr_armmale.txt"))
+  if(file.exists(paste0("TCGA_phase/",cohort,
+                        "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))){
+    male.arm<-fread(paste0("TCGA_phase/",cohort,
+                           "/AS_CN_analyze/median_CN_by_sample_chr_armmale.txt"))
   }else{
     male.arm<-data.table()
   }
@@ -331,10 +331,10 @@ for(cohort in cohort.list){
 }
 
 write.table(assignment.table,
-            "/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/X_count_table_all_cohort_matrix_OV_review_purity_mets_anno.txt",
+            "TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_purity_mets_anno.txt",
             sep='\t',quote=F,row.names=F)
 
-assignment.table<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/recover/X_count_table_all_cohort_matrix_OV_review_purity_mets_anno.txt")
+assignment.table<-fread("TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_matrix_OV_purity_mets_anno.txt")
 
 crc.gain.part<-participant.tables[participant.tables$submitter_id%in%
                                     gsub("-[0-9A-Z]+$","",
@@ -385,7 +385,7 @@ hyper.p<-hypergeom_test(met.xa,met.all,allsamp,x.gain.all)
 #                               assignment.table$ploidy<=2.5&
 #                               assignment.table$`Gain of Xa`>=1]
 # 
-# assignment.nonmat<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_reploid_with_male_nonwgd_stdev.txt")
+# assignment.nonmat<-fread("TCGA_phase/X_chrom_deseq/X_count_table_all_cohort_reploid_with_male_nonwgd_stdev.txt")
 # assignment.nonmat<-assignment.nonmat[!duplicated(assignment.nonmat),]
 # assignment.nonmat.crc.gain<-assignment.nonmat[assignment.nonmat$cohort%in%c("CRC")&
 #                                                 grepl("Gain of Xa",
@@ -436,7 +436,7 @@ c25 <- c(
   "#f7b6d2","#ff7f0e","#9467bd","#e377c2","#7f7f7f","#bcbd22"
 )
 
-tcga.colors<-fread("/czdata/mleventh/ref/TCGA_hex.tsv")
+tcga.colors<-fread("ref/TCGA_hex.tsv")
 
 col.list<-c()
 for(i in 1:length(unique(male.mat$cohort))){
@@ -501,8 +501,8 @@ ComplexUpset::upset(
   width_ratio=0.1,
   themes=upset_default_themes(text=element_text(size=16,color="black"))
 )
-ggsave("/czlab/mleventh/plots/male_taxonomy_upset_nonull_review.pdf",width=15,height=7)
-ggsave("/czlab/mleventh/plots/male_taxonomy_upset_nonull_review.png",width=15,height=7)
+ggsave("plots/male_taxonomy_upset_nonull.pdf",width=15,height=7)
+ggsave("plots/male_taxonomy_upset_nonull.png",width=15,height=7)
 
 ## noWGD
 ComplexUpset::upset(
@@ -560,8 +560,8 @@ ComplexUpset::upset(
   width_ratio=0.1,
   themes=upset_default_themes(text=element_text(size=16,color="black"))
 )
-ggsave("/czlab/mleventh/plots/male_taxonomy_upset_nowgd_nonull_review.pdf",width=20,height=7)
-ggsave("/czlab/mleventh/plots/male_taxonomy_upset_nowgd_nonull_review.png",width=20,height=7)
+ggsave("plots/male_taxonomy_upset_nowgd_nonull.pdf",width=20,height=7)
+ggsave("plots/male_taxonomy_upset_nowgd_nonull.png",width=20,height=7)
 
 
 ## female
@@ -668,8 +668,8 @@ ComplexUpset::upset(
   width_ratio=0.1,
   themes=upset_default_themes(text=element_text(size=16,color="black"))
 )
-ggsave("/czlab/mleventh/plots/female_taxonomy_upset_nonull.pdf",width=15,height=7)
-ggsave("/czlab/mleventh/plots/female_taxonomy_upset_nonull.png",width=15,height=7)
+ggsave("plots/female_taxonomy_upset_nonull.pdf",width=15,height=7)
+ggsave("plots/female_taxonomy_upset_nonull.png",width=15,height=7)
 
 ## noWGD
 ComplexUpset::upset(
@@ -735,8 +735,8 @@ ComplexUpset::upset(
   width_ratio=0.1,
   themes=upset_default_themes(text=element_text(size=16,color="black"))
 )
-ggsave("/czlab/mleventh/plots/female_taxonomy_upset_nowgd_nonull.pdf",width=20,height=7)
-ggsave("/czlab/mleventh/plots/female_taxonomy_upset_nowgd_nonull.png",width=20,height=7)
+ggsave("plots/female_taxonomy_upset_nowgd_nonull.pdf",width=20,height=7)
+ggsave("plots/female_taxonomy_upset_nowgd_nonull.png",width=20,height=7)
 
 male.mat<-assignment.table[gsub("-[0-9A-Z]+$",
                                 "",assignment.table$sample)%in%
@@ -848,9 +848,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV.png"),
        width=13,height=13)
 
 male.mat<-assignment.table[gsub("-[0-9A-Z]+$",
@@ -990,9 +990,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss.png"),
        width=13,height=13)
 
 ## split out the female-specific tumors
@@ -1019,9 +1019,9 @@ ggplot(plot.dat[!plot.dat$cohort%in%c("OV","UCEC","UCS","CESC")], aes(fill=group
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss_shared.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss_shared.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss_shared.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss_shared.png"),
        width=13,height=13)
 
 ggplot(plot.dat[plot.dat$cohort%in%c("OV","UCEC","UCS","CESC")], aes(fill=group, 
@@ -1047,9 +1047,9 @@ ggplot(plot.dat[plot.dat$cohort%in%c("OV","UCEC","UCS","CESC")], aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss_femaleonly.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss_femaleonly.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_review_OV_loss_femaleonly.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xa_OV_loss_femaleonly.png"),
        width=13,height=13)
 
 ## male prop mat
@@ -1163,9 +1163,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss.png"),
        width=13,height=13)
 
 ## split out the male-specific tumors
@@ -1192,9 +1192,9 @@ ggplot(plot.dat[!plot.dat$cohort%in%c("PRAD","TGCT")], aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss_shared.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss_shared.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss_shared.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss_shared.png"),
        width=13,height=13)
 
 c25 <- c(
@@ -1228,9 +1228,9 @@ ggplot(plot.dat[plot.dat$cohort%in%c("PRAD","TGCT")], aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss_maleonly.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss_maleonly.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_review_OV_loss_maleonly.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_male_reploid_recolor_empirical_xa_OV_loss_maleonly.png"),
        width=13,height=13)
 
 
@@ -1347,9 +1347,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss.png"),
        width=13,height=13)
 
 ## shared cohorts
@@ -1376,9 +1376,9 @@ ggplot(plot.dat[!plot.dat$cohort%in%c("OV","UCS","UCEC","CESC")], aes(fill=group
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss_shared.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss_shared.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss_shared.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss_shared.png"),
        width=13,height=13)
 
 ggplot(plot.dat[plot.dat$cohort%in%c("OV","UCS","UCEC","CESC")], aes(fill=group, 
@@ -1404,9 +1404,9 @@ ggplot(plot.dat[plot.dat$cohort%in%c("OV","UCS","UCEC","CESC")], aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss_femaleonly.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss_femaleonly.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_review_OV_loss_femaleonly.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_empirical_xi_OV_loss_femaleonly.png"),
        width=13,height=13)
 
 ## repeat but female only
@@ -1541,9 +1541,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xaonly_review.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xaonly.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xaonly_review.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xaonly.png"),
        width=13,height=13)
 
 ## then Xi, female
@@ -1627,9 +1627,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xionly.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xionly.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xionly.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_female_only_nowgd_Xionly.png"),
        width=13,height=13)
 
 ## repeat but male only
@@ -1738,9 +1738,9 @@ ggplot(plot.dat, aes(fill=group,
         strip.background = element_blank())+
   ylab('Proportion of tumors')+
   xlab('Whole genome doubling status')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_male_only_nowgd.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_male_only_nowgd.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_male_only_nowgd.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_all_cohorts_female_reploid_recolor_male_only_nowgd.png"),
        width=13,height=13)
 
 ## plot proportion of deletion types by tumor type
@@ -1780,9 +1780,9 @@ ggplot(plot.dat[!plot.dat$group%in%c("No loss or gain of X")], aes(fill=cohort,
         strip.background = element_blank())+
   ylab('Number of cases')+
   xlab('Tumor type')
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_Xi_Xa_all_cohorts_female_reploid_withmale.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_Xi_Xa_all_cohorts_female_reploid_withmale.pdf"),
        width=20,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_Xi_Xa_all_cohorts_female_reploid_withmale.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_Xi_Xa_all_cohorts_female_reploid_withmale.png"),
        width=20,height=13)
 
 ## split by wgd
@@ -1844,9 +1844,9 @@ ggplot(plot.dat[!plot.dat$group%in%c("No loss or gain of X")], aes(fill=cohort,
   ylab('Number of cases')+
   xlab('Tumor type')+
   scale_x_reordered()
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_withmale.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_withmale.pdf"),
        width=20,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_withmale.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_withmale.png"),
        width=20,height=13)
 
 ## split by wgd, female only
@@ -1943,9 +1943,9 @@ ggplot(plot.dat[!plot.dat$group%in%c("No loss or gain of X")
   ylab('Number of cases')+
   xlab('Tumor type')+
   scale_x_reordered()
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xa.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xa.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xa.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xa.png"),
        width=13,height=13)
 
 plot.dat<-sample.table.xi[!duplicated(
@@ -1981,9 +1981,9 @@ ggplot(plot.dat[!plot.dat$group%in%c("No loss or gain of X")
   ylab('Number of cases')+
   xlab('Tumor type')+
   scale_x_reordered()
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xi.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xi.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xi.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_female_only_xi.png"),
        width=13,height=13)
 
 ## split by wgd, male only
@@ -2051,9 +2051,9 @@ ggplot(plot.dat[!plot.dat$group%in%c("No loss or gain of X")], aes(fill=cohort,
   ylab('Number of cases')+
   xlab('Tumor type')+
   scale_x_reordered()
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_male_only_nowgd.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_male_only_nowgd.pdf"),
        width=12,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_male_only_nowgd.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/cohort_by_scna_wgd_Xi_Xa_all_cohorts_female_reploid_male_only_nowgd.png"),
        width=12,height=13)
 
 plot.dt$cohort<-gsub("_inocras","",plot.dt$cohort)
@@ -2085,9 +2085,9 @@ ggplot(plot.dt,
         strip.text = element_text(size=14))+
   xlab("copy number alteration")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_allcohort_female_reploid.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_allcohort_female_reploid.pdf"),
        width=20,height=15)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_allcohort_female_reploid.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_allcohort_female_reploid.png"),
        width=20,height=15)
 
 ## split by p53 status
@@ -2215,9 +2215,9 @@ ggplot(plot.dt[!plot.dt$cohort%in%c("Uveal melanoma")],
         strip.text = element_text(size=14))+
   xlab("copy number alteration")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_tp53_Xi_Xa_enrichments_armseg_male.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_tp53_Xi_Xa_enrichments_armseg_male.pdf"),
        width=13,height=13)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_tp53_Xi_Xa_enrichments_armseg_male.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_tp53_Xi_Xa_enrichments_armseg_male.png"),
        width=13,height=13)
 
 ## do enrichment of statuses relative to autosomal CN and breast cancer receptor status
@@ -2229,7 +2229,7 @@ plot.dt<-data.table()
 
 length.scale<-c(1e6,5e6,10e6,50e6,100e6)
 
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 
 chr.arms.right<-chr.arms[grep("q",chr.arms$label),]
 chr.arms.right$chrom<-gsub("q|chr","",chr.arms.right$label)
@@ -2237,14 +2237,14 @@ chr.arms.right$chrom<-gsub("q|chr","",chr.arms.right$label)
 for(chrt in unique(assignment.table$cohort)){
   for(len in length.scale){
     seg.assign<-fread(glue(
-      "/czlab/mleventh/TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
+      "TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
     seg.assign$Chromosome<-gsub("chr","",seg.assign$Chromosome)
     
     seg.assign<-merge(seg.assign,chr.arms.right,by.x="Chromosome",
                       by.y="chrom")
     
     ov.pur.ploid<-fread(glue(
-      "/czdata/mleventh/TCGA_terra_metadata/{chrt}_absolute.tsv"))
+      "TCGA_terra_metadata/{chrt}.tsv"))
     
     # ov.pur.ploid$abs2_ploidy_WGS[
     #   ov.pur.ploid$abs_manual_review_status%in%c(
@@ -2405,9 +2405,9 @@ ggplot(plot.dt[grep("gain",plot.dt$group)],
         strip.text = element_text(size=14))+
   xlab("cohort")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa.pdf"),
        width=13,height=9)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa.png"),
        width=13,height=9)
 
 ggplot(plot.dt[grep("loss",plot.dt$group)],
@@ -2436,9 +2436,9 @@ ggplot(plot.dt[grep("loss",plot.dt$group)],
         strip.text = element_text(size=14))+
   xlab("cohort")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/loss_enrich_xi_xa.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/loss_enrich_xi_xa.pdf"),
        width=13,height=9)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/loss_enrich_xi_xa.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/loss_enrich_xi_xa.png"),
        width=13,height=9)
 
 ## find enrichment for gains or deletions of Xa or Xi relative to autosomes
@@ -2448,7 +2448,7 @@ plot.dt<-data.table()
 
 length.scale<-c(1,1e6,5e6,10e6,50e6,100e6)
 
-chr.arms<-fread("/czdata/References/GRCh38/ChrArms.txt")
+chr.arms<-fread("GRCh38/ChrArms.txt")
 
 chr.arms.right<-chr.arms[grep("q",chr.arms$label),]
 chr.arms.right$chrom<-gsub("q|chr","",chr.arms.right$label)
@@ -2459,10 +2459,10 @@ for(chrt in unique(assignment.table$cohort)){
     
     if(chrt%in%c("UCEC","OV_inocras","UCS","CESC")){
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
+        "TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
     }else{
       seg.assign<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale.txt"))
+        "TCGA_phase/{chrt}/RNA_correct_phase/CN_Xi_Xa_annotated_segments_withmale.txt"))
     }
     if(debug){
       seg.assign[,"n_unique_chrom":=length(unique(Chromosome)),by="sample_id"]
@@ -2470,7 +2470,7 @@ for(chrt in unique(assignment.table$cohort)){
       seg.assign.mistake<-seg.assign[seg.assign$n_unique_chrom==1,]
       
       segcompile<-fread(glue(
-        "/czlab/mleventh/TCGA_phase/{chrt}/AS_CN_analyze/CN_annotated_segfiles.txt"))
+        "TCGA_phase/{chrt}/AS_CN_analyze/CN_annotated_segfiles.txt"))
       
       segcompile.fix<-segcompile[!segcompile$Chromosome%in%c("X")&
                                    segcompile$sample_id%in%seg.assign.mistake$sample_id]
@@ -2485,7 +2485,7 @@ for(chrt in unique(assignment.table$cohort)){
                       by.y="chrom")
     
     ov.pur.ploid<-fread(glue(
-      "/czdata/mleventh/TCGA_terra_metadata/{chrt}_absolute.tsv"))
+      "TCGA_terra_metadata/{chrt}.tsv"))
     ov.pur.ploid<-ov.pur.ploid[!duplicated(ov.pur.ploid$tumor_submitter_id)]
     
     # ov.pur.ploid$abs2_ploidy_WGS[
@@ -2673,9 +2673,9 @@ ggplot(plot.dt[grepl("gain",plot.dt$group)&
         strip.text = element_text(size=14))+
   xlab("cohort")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa_single_allele_allcohort_reploid_withmale.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa_single_allele_allcohort_reploid_withmale.pdf"),
        width=13,height=9)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa_single_allele_allcohort_reploid_withmale.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/gain_enrich_xi_xa_single_allele_allcohort_reploid_withmale.png"),
        width=13,height=9)
 
 ggplot(plot.dt[grepl("loss",plot.dt$group)&
@@ -2705,13 +2705,13 @@ ggplot(plot.dt[grepl("loss",plot.dt$group)&
         strip.text = element_text(size=14))+
   xlab("cohort")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/loss_enrich_single_allele_xi_xa_allcohort_reploid_withmale.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/loss_enrich_single_allele_xi_xa_allcohort_reploid_withmale.pdf"),
        width=13,height=9)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/loss_enrich_single_allele_xi_xa_allcohort_reploid_withmale.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/loss_enrich_single_allele_xi_xa_allcohort_reploid_withmale.png"),
        width=13,height=9)
 
 ## repeat enrichment analysis for WGD in BRCA patients that are not basal
-assignment.table.old<-fread("/czlab/mleventh/TCGA_phase/X_chrom_deseq/X_count_table_BRCA_OV_GBM_UVM_corrected_witharm.txt")
+assignment.table.old<-fread("TCGA_phase/X_chrom_deseq/X_count_table_BRCA_OV_GBM_UVM_corrected_witharm.txt")
 
 individ<-fread("TCGA_terra_metadata/BRCA_participant.tsv")
 assignment.table<-assignment.table.old[assignment.table.old$cohort%in%c("BRCA")&
@@ -2885,21 +2885,21 @@ ggplot(plot.dt,
         strip.text = element_text(size=14))+
   xlab("copy number alteration")+
   ylab(paste0("proportion of patients"))
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_armseg_subtype.pdf"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_armseg_subtype.pdf"),
        width=13,height=15)
-ggsave(paste0("/czlab/mleventh/TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_armseg_subtype.png"),
+ggsave(paste0("TCGA_phase/X_chrom_deseq/CN_ratios_by_wgd_binary_Xi_Xa_enrichments_armseg_subtype.png"),
        width=13,height=15)
 
 ## write reference table
 seg.assign<-fread(glue(
-  "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
+  "TCGA_phase/{cohort}/RNA_correct_phase/CN_Xi_Xa_annotated_segments.txt"))
 
 sub.table<-seg.assign[!duplicated(seg.assign[,
                                              c("sample_id","active_x","inactive_x"),
                                              with=FALSE]),c("sample_id","active_x",
                                                             "inactive_x")]
 write.table(sub.table,glue(
-  "/czlab/mleventh/TCGA_phase/{cohort}/RNA_correct_phase/Xi_Xa_annotation_table.txt"),
+  "TCGA_phase/{cohort}/RNA_correct_phase/Xi_Xa_annotation_table.txt"),
   sep='\t',quote=F,row.names=F)
 
 

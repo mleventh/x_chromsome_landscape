@@ -104,7 +104,7 @@ cutoff.table.anno$cohort[cutoff.table.anno$oncotree_code%in%c("BRCA","IDC","BRCA
 cutoff.table.anno$cohort[cutoff.table.anno$oncotree_code%in%c("MEL")]<-"SKCM"
 cutoff.table.anno$cohort[cutoff.table.anno$oncotree_code%in%c("TSTAD","DSTAD")]<-"STAD"
 
-xa.gain.dt<-fread("/czlab/mleventh/CCLE_phase/AS_CN_analyze/review/recover/CCLE_TCGA_gistic_changes.txt")
+xa.gain.dt<-fread("CCLE_phase/AS_CN_analyze/CCLE_TCGA_gistic_changes.txt")
 xa.gain.dt$locus<-paste0(xa.gain.dt$chr,":",xa.gain.dt$start,"-",xa.gain.dt$end)
 
 achill<-fread("CCLE_dat/6_9_crisprdat/CRISPRGeneEffect.csv",sep=",",header=T,stringsAsFactors=F)

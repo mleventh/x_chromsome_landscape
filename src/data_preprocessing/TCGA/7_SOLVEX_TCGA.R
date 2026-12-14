@@ -680,15 +680,15 @@ for(i in 1:length(ratio.files)){
   dir.create(glue(
     "{cohort}/RNA_correct_phase/RNA_AF/"))
   write.table(cn.seg.out,
-              glue("{cohort}/RNA_correct_phase/segments/review/recover/{ratio.files[i]}_CN_segments.txt"),
+              glue("{cohort}/RNA_correct_phase/segments/{ratio.files[i]}_CN_segments.txt"),
               sep='\t',quote=F,row.names=F)
   
   write.table(phased.dat.x.copy,
-              glue("{cohort}/RNA_correct_phase/DNA_CN/review/recover/{ratio.files[i]}_RNA_phase.txt"),
+              glue("{cohort}/RNA_correct_phase/DNA_CN/{ratio.files[i]}_RNA_phase.txt"),
               sep='\t',quote=F,row.names=F)
   
   write.table(sub.file.exon.copy,
-              glue("{cohort}/RNA_correct_phase/RNA_AF/review/recover/{ratio.files[i]}_RNA_rephase.txt"),
+              glue("{cohort}/RNA_correct_phase/RNA_AF/{ratio.files[i]}_RNA_rephase.txt"),
               sep='\t',quote=F,row.names=F)
   
   sub.file<-sub.file.exon.copy[
